@@ -80,6 +80,12 @@ function rebuildIndexes(graph) {
   }
 }
 
+function hasSubstantiveValue(val) {
+  if (!val) return false;
+  const clean = String(val).toLowerCase().trim().replace(/[.]+$/, '');
+  return clean !== '' && clean !== 'none' && !clean.startsWith('none ') && clean !== 'none specified';
+}
+
 // ─── 2. Search & Filter Engine for Research ───────────────────────────────────
 
 export function searchKnowledgeGraph(options = {}) {
@@ -90,6 +96,10 @@ export function searchKnowledgeGraph(options = {}) {
     industry = null,
     offering = null,
     authority = null,
+    criticality = null,
+    stoppage = false,
+    criminal = false,
+    penalty = false,
     limit = 50
   } = options;
 
@@ -97,12 +107,36 @@ export function searchKnowledgeGraph(options = {}) {
   const typeFilter = type && type !== "All" ? type.toLowerCase() : null;
   const industryFilter = industry && industry !== "All" ? industry.toLowerCase() : null;
   const offeringFilter = offering && offering !== "All" ? offering.toLowerCase() : null;
+  const criticalityFilter = criticality && criticality !== "All" ? criticality.toLowerCase().trim() : null;
 
   const matchedNodes = [];
 
   for (const node of graph.nodes) {
     // Type filter
     if (typeFilter && node.type.toLowerCase() !== typeFilter) {
+      continue;
+    }
+
+    // Criticality filter
+    if (criticalityFilter) {
+      const nodeTier = (node.properties?.criticalityTier || "").toLowerCase();
+      if (!nodeTier.includes(criticalityFilter)) {
+        continue;
+      }
+    }
+
+    // Operations Stoppage filter
+    if (stoppage && !hasSubstantiveValue(node.properties?.operationsStoppageRisk)) {
+      continue;
+    }
+
+    // Criminal Imprisonment filter
+    if (criminal && !hasSubstantiveValue(node.properties?.criminalProceedings)) {
+      continue;
+    }
+
+    // Financial Penalty filter
+    if (penalty && !hasSubstantiveValue(node.properties?.financialPenalties)) {
       continue;
     }
 
@@ -318,6 +352,15 @@ export function getGraphAnalytics() {
 
   // Calculate highest-degree central nodes
   const nodeDegrees = [];
+  const criticalityCounts = {
+    "Extremely Critical": 0,
+    "Critical": 0,
+    "Medium Critical": 0,
+    "Compliance & Informational": 0
+  };
+  const stoppageRiskNodes = [];
+  const criminalRiskNodes = [];
+
   for (const node of graph.nodes) {
     const outDeg = (ADJACENCY_OUT.get(node.id) || []).length;
     const inDeg = (ADJACENCY_IN.get(node.id) || []).length;
@@ -329,6 +372,17 @@ export function getGraphAnalytics() {
       outDegree: outDeg,
       inDegree: inDeg
     });
+
+    if (node.properties?.criticalityTier) {
+      const t = node.properties.criticalityTier;
+      criticalityCounts[t] = (criticalityCounts[t] || 0) + 1;
+    }
+    if (hasSubstantiveValue(node.properties?.operationsStoppageRisk)) {
+      stoppageRiskNodes.push({ id: node.id, label: node.label, risk: node.properties.operationsStoppageRisk });
+    }
+    if (hasSubstantiveValue(node.properties?.criminalProceedings)) {
+      criminalRiskNodes.push({ id: node.id, label: node.label, proceedings: node.properties.criminalProceedings });
+    }
   }
 
   nodeDegrees.sort((a, b) => b.degree - a.degree);
@@ -343,11 +397,62 @@ export function getGraphAnalytics() {
     },
     nodeTypes,
     relationshipTypes,
+    criticalityDistribution: criticalityCounts,
+    operationsStoppageHotspots: stoppageRiskNodes,
+    criminalLiabilityHotspots: criminalRiskNodes,
     topHubEntities: nodeDegrees.slice(0, 10)
   };
 }
 
-// ─── 6. Exporter (Cypher, JSON, Adjacency List) ───────────────────────────────
+// ─── 6. Criticality & Legal Consequence Matrix ────────────────────────────────
+
+export function getCriticalityMatrix() {
+  const graph = loadKnowledgeGraph();
+  const matrix = {
+    extremelyCritical: [],
+    critical: [],
+    mediumCritical: [],
+    complianceInformational: []
+  };
+
+  for (const node of graph.nodes) {
+    if (node.type !== "Section_Provision") continue;
+    const tier = (node.properties?.criticalityTier || "").toLowerCase();
+    const item = {
+      id: node.id,
+      label: node.label,
+      sectionNumber: node.properties?.sectionNumber,
+      criticalityTier: node.properties?.criticalityTier || "Compliance & Informational",
+      financialPenalties: node.properties?.financialPenalties || "None specified",
+      criminalProceedings: node.properties?.criminalProceedings || "None",
+      operationsStoppageRisk: node.properties?.operationsStoppageRisk || "None",
+      directorLiability: node.properties?.directorLiability || "Standard entity compliance"
+    };
+
+    if (tier.includes("extremely")) {
+      matrix.extremelyCritical.push(item);
+    } else if (tier.includes("critical") && !tier.includes("medium")) {
+      matrix.critical.push(item);
+    } else if (tier.includes("medium")) {
+      matrix.mediumCritical.push(item);
+    } else {
+      matrix.complianceInformational.push(item);
+    }
+  }
+
+  return {
+    summary: {
+      totalProvisions: matrix.extremelyCritical.length + matrix.critical.length + matrix.mediumCritical.length + matrix.complianceInformational.length,
+      extremelyCriticalCount: matrix.extremelyCritical.length,
+      criticalCount: matrix.critical.length,
+      mediumCriticalCount: matrix.mediumCritical.length,
+      complianceInformationalCount: matrix.complianceInformational.length
+    },
+    matrix
+  };
+}
+
+// ─── 7. Exporter (Cypher, JSON, Adjacency List) ───────────────────────────────
 
 export function exportKnowledgeGraph(format = "json") {
   const graph = loadKnowledgeGraph();

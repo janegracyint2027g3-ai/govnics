@@ -72,6 +72,14 @@ import appTokens from './_handlers/tokens/index.js';
 import knowledgeGraphApi from './_handlers/knowledge-graph/index.js';
 import agentsApi from './_handlers/agents/index.js';
 
+import { handleAssessmentManager } from './_handlers/compliance/assessment-manager.js';
+import { handleGapsManager } from './_handlers/compliance/gaps-manager.js';
+import { handleRiskItemsManager } from './_handlers/compliance/risk-items-manager.js';
+import { handleDashboardStats } from './_handlers/compliance/dashboard-stats-manager.js';
+import { handleRemediationManager } from './_handlers/compliance/remediation-manager.js';
+import { handleAuditTrailManager } from './_handlers/compliance/audit-trail-manager.js';
+import { handleEvidenceRepoManager } from './_handlers/compliance/evidence-repo-manager.js';
+
 const exactRoutes = {
   '/api/auth/login': authLogin,
   '/api/auth/register': authRegister,
@@ -171,7 +179,15 @@ const exactRoutes = {
 
   '/api/risk/register': riskRegister,
   '/api/reports/generate': reportsGenerate,
-  '/api/organizations/workspaces': organizationsWorkspaces
+  '/api/organizations/workspaces': organizationsWorkspaces,
+
+  '/api/grc/assessments': handleAssessmentManager,
+  '/api/grc/gaps': handleGapsManager,
+  '/api/grc/risk-items': handleRiskItemsManager,
+  '/api/grc/dashboard-stats': handleDashboardStats,
+  '/api/grc/remediation': handleRemediationManager,
+  '/api/grc/audit-trail': handleAuditTrailManager,
+  '/api/grc/evidence-repo': handleEvidenceRepoManager
 };
 
 export default async function handler(req, res) {
@@ -231,6 +247,16 @@ export default async function handler(req, res) {
         selectedHandler = knowledgeGraphApi;
       } else if (pathname.startsWith('/api/agents')) {
         selectedHandler = agentsApi;
+      } else if (pathname.startsWith('/api/grc/assessments')) {
+        selectedHandler = handleAssessmentManager;
+      } else if (pathname.startsWith('/api/grc/gaps')) {
+        selectedHandler = handleGapsManager;
+      } else if (pathname.startsWith('/api/grc/risk-items')) {
+        selectedHandler = handleRiskItemsManager;
+      } else if (pathname.startsWith('/api/grc/remediation')) {
+        selectedHandler = handleRemediationManager;
+      } else if (pathname.startsWith('/api/grc/evidence-repo')) {
+        selectedHandler = handleEvidenceRepoManager;
       }
     }
 

@@ -1,0 +1,65 @@
+{
+  "content_id": "EXT-THEFACTORIE-733b9397",
+  "source_type": "TEXT",
+  "source_origin": "Raw Text Input",
+  "title": "The Factories Act, 1948",
+  "document_type": "Acts",
+  "issuing_authority": "Ministry of Labour & Employment",
+  "jurisdiction": "India (Central)",
+  "government_level": "Central",
+  "enactment_year": 1948,
+  "effective_date": null,
+  "clean_text": "THE FACTORIES ACT, 1948\n        Ministry of Labour & Employment\n\n        Section 6 - Approval, licensing and registration of factories\n        The State Government may make rules requiring the submission of plans of any class of factories. No factory shall be operated without valid license.\n\n        Section 7A - General duties of the occupier\n        Every occupier shall ensure, so far as is reasonably practicable, the health, safety and welfare of all workers while they are at work in the factory.\n\n        Section 92 - General penalty for offences\n        If in, or in respect of, any factory there is any contravention of any of the provisions of this Act, the occupier and manager of the factory shall each be guilty of an offence and punishable with imprisonment for a term which may extend to two years or with fine which may extend to one lakh rupees.",
+  "summary": "Section 6 - Approval, licensing and registration of factories\n        The State Government may make rules requiring the submission of plans of any class of factories. No factory shall be operated without valid license. Section 7A - General duties of the occupier\n        Every occupier shall ensure, so far as is reasonably practicable, the health, safety and welfare of all workers while they are at work in the factory. Section 92 - General penalty for offences\n        If in, or in respect of, any factory there is any contravention of any of the provisions of this Act, the occupier and manager of the factory shall each be guilty of an offence and punishable with imprisonment for a term which may extend to two years or with fine which may exte...",
+  "provisions": [
+    {
+      "section_number": "Section 6",
+      "section_title": "Approval, licensing and registration of factories",
+      "provision_text": "The State Government may make rules requiring the submission of plans of any class of factories. No factory shall be operated without valid license.",
+      "obligation_type": "Mandatory",
+      "penalties": [],
+      "evidence_required": [],
+      "filing_frequency": null
+    },
+    {
+      "section_number": "Section 7A",
+      "section_title": "General duties of the occupier",
+      "provision_text": "Every occupier shall ensure, so far as is reasonably practicable, the health, safety and welfare of all workers while they are at work in the factory.",
+      "obligation_type": "Mandatory",
+      "penalties": [],
+      "evidence_required": [],
+      "filing_frequency": null
+    },
+    {
+      "section_number": "Section 92",
+      "section_title": "General penalty for offences",
+      "provision_text": "If in, or in respect of, any factory there is any contravention of any of the provisions of this Act, the occupier and manager of the factory shall each be guilty of an offence and punishable with imprisonment for a term which may extend to two years or with fine which may extend to one lakh rupees.",
+      "obligation_type": "Mandatory",
+      "penalties": [],
+      "evidence_required": [],
+      "filing_frequency": null
+    }
+  ],
+  "applicable_offerings": [
+    "Regulatory Compliance",
+    "Labour & Employment",
+    "Licensing & Permits"
+  ],
+  "applicable_industries": [
+    "Manufacturing & Industrial"
+  ],
+  "penalties_summary": [
+    "punishable with imprisonment for a term which may extend to two years or with fine which may extend to one lakh rupees"
+  ],
+  "statutory_forms": [],
+  "fingerprint": "733b9397470960f0d309be0e972258e19806a14ba1a7559f54adeb9bf68b19d0",
+  "extracted_at": "2026-11-07T04:45:57.870091+00:00",
+  "validation_status": "VALIDATED",
+  "extraction_metadata": {
+    "char_count": 863,
+    "word_count": 140,
+    "provisions_count": 3,
+    "penalties_count": 1,
+    "forms_count": 0
+  }
+}

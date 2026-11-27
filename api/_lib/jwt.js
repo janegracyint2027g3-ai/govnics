@@ -178,3 +178,4 @@ export function extractTokenFromRequest(req) {
 
   return null;
 }
+

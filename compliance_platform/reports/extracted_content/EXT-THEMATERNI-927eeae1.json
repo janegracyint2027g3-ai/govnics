@@ -1,0 +1,47 @@
+{
+  "content_id": "EXT-THEMATERNI-927eeae1",
+  "source_type": "TEXT",
+  "source_origin": "Direct Input",
+  "title": "The Maternity Benefit Act, 1961",
+  "document_type": "Acts",
+  "issuing_authority": "Ministry of Labour & Employment",
+  "jurisdiction": "India (Central)",
+  "government_level": "Central",
+  "enactment_year": 1961,
+  "clean_text": "THE MATERNITY BENEFIT ACT, 1961\nMinistry of Labour & Employment\n\nSection 4 - Employment of, or work by, women prohibited during certain period\nNo employer shall knowingly employ a woman in any establishment during the six weeks immediately following the day of her delivery or her miscarriage.\n\nSection 21 - Penalty for contravention of Act by employer\nIf any employer fails to pay any amount of maternity benefit to a woman entitled under this Act, he shall be punishable with imprisonment which shall not be less than three months but which may extend to one year and with fine which shall not be less than two thousand rupees but which may extend to five thousand rupees.",
+  "summary": "THE MATERNITY BENEFIT ACT, 1961\nMinistry of Labour & Employment Section 4 - Employment of, or work by, women prohibited during certain period\nNo employer shall knowingly employ a woman in any establishment during the six weeks immediately following the day of her delivery or her miscarriage....",
+  "provisions": [
+    {
+      "section_number": "Section 4",
+      "section_title": "Employment of, or work by, women prohibited during certain period",
+      "provision_text": "No employer shall knowingly employ a woman in any establishment during the six weeks immediately following the day of her delivery or her miscarriage.",
+      "obligation_type": "Mandatory"
+    },
+    {
+      "section_number": "Section 21",
+      "section_title": "Penalty for contravention of Act by employer",
+      "provision_text": "If any employer fails to pay any amount of maternity benefit to a woman entitled under this Act, he shall be punishable with imprisonment which shall not be less than three months but which may extend to one year and with fine which shall not be less than two thousand rupees but which may extend to five thousand rupees.",
+      "obligation_type": "Prohibition"
+    }
+  ],
+  "applicable_offerings": [
+    "Labour & Employment"
+  ],
+  "applicable_industries": [
+    "Manufacturing & Industrial",
+    "Cross-Industry"
+  ],
+  "penalties_summary": [
+    "punishable with imprisonment which shall not be less than three months but which may extend to one year and with fine which shall not b"
+  ],
+  "statutory_forms": [],
+  "fingerprint": "927eeae141918554fd0995d6292b2d412a593352b5e6bb83c2bb67e527e0e0f2",
+  "extracted_at": "2026-11-07T04:49:54.775Z",
+  "validation_status": "VALIDATED",
+  "extraction_metadata": {
+    "char_count": 674,
+    "provisions_count": 2,
+    "penalties_count": 1,
+    "forms_count": 0
+  }
+}

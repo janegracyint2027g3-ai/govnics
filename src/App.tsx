@@ -25,6 +25,17 @@ import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 import DashboardPage from "@/pages/DashboardPage";
 import ComplianceAssessmentPage from "@/pages/ComplianceAssessmentPage";
+import ComplianceOverviewPage from "@/pages/grc/ComplianceOverviewPage";
+import ComplianceAssessmentsPage from "@/pages/grc/ComplianceAssessmentsPage";
+import GapAnalysisPage from "@/pages/grc/GapAnalysisPage";
+import RiskAssessmentPage from "@/pages/grc/RiskAssessmentPage";
+import RemediationCapaPage from "@/pages/grc/RemediationCapaPage";
+import EvidenceRepositoryPage from "@/pages/grc/EvidenceRepositoryPage";
+import RegulatoryMonitoringPage from "@/pages/grc/RegulatoryMonitoringPage";
+import DepartmentScorecardsPage from "@/pages/grc/DepartmentScorecardsPage";
+import CompanyScorecardsPage from "@/pages/grc/CompanyScorecardsPage";
+import ReportsAnalyticsPage from "@/pages/grc/ReportsAnalyticsPage";
+import AuditTrailPage from "@/pages/grc/AuditTrailPage";
 import SolutionsPage from "@/pages/SolutionsPage";
 import CertificationsPage from "@/pages/CertificationsPage";
 import CaseStudiesPage from "@/pages/CaseStudiesPage";
@@ -54,6 +65,94 @@ function App() {
             element={
               <ProtectedRoute>
                 <ComplianceAssessmentPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/overview"
+            element={
+              <ProtectedRoute>
+                <ComplianceOverviewPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/assessments"
+            element={
+              <ProtectedRoute>
+                <ComplianceAssessmentsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/gap-analysis"
+            element={
+              <ProtectedRoute>
+                <GapAnalysisPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/risk-register"
+            element={
+              <ProtectedRoute>
+                <RiskAssessmentPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/remediation"
+            element={
+              <ProtectedRoute>
+                <RemediationCapaPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/evidence"
+            element={
+              <ProtectedRoute>
+                <EvidenceRepositoryPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/regulatory-monitoring"
+            element={
+              <ProtectedRoute>
+                <RegulatoryMonitoringPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/department-scorecards"
+            element={
+              <ProtectedRoute>
+                <DepartmentScorecardsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/company-scorecards"
+            element={
+              <ProtectedRoute>
+                <CompanyScorecardsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/reports"
+            element={
+              <ProtectedRoute>
+                <ReportsAnalyticsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/audit-trail"
+            element={
+              <ProtectedRoute>
+                <AuditTrailPage />
               </ProtectedRoute>
             }
           />

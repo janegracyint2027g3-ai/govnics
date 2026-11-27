@@ -1,0 +1,64 @@
+{
+  "content_id": "EXT-DIGITALPERS-536e0e64",
+  "source_type": "TEXT",
+  "source_origin": "Raw Text Input",
+  "title": "Digital Personal Data Protection Act, 2023",
+  "document_type": "Acts",
+  "issuing_authority": "Ministry of Corporate Affairs",
+  "jurisdiction": "India (Central)",
+  "government_level": "Central",
+  "enactment_year": 2023,
+  "effective_date": null,
+  "clean_text": "THE DIGITAL PERSONAL DATA PROTECTION ACT, 2023\n        Ministry of Electronics & Information Technology\n\n        Section 4 - Grounds for processing personal data\n        A person may process the personal data of a Data Principal only in accordance with the provisions of this Act and for a lawful purpose for which the Data Principal has given consent.\n\n        Section 8 - General obligations of Data Fiduciary\n        A Data Fiduciary shall protect personal data in its possession or under its control by taking reasonable security safeguards to prevent personal data breach.\n        Every Data Fiduciary shall publish contact details of a Data Protection Officer.\n\n        Section 33 - Penalties\n        Failure to take reasonable security safeguards to prevent data breach shall be punishable with a penalty which may extend to ₹250 crore.",
+  "summary": "THE DIGITAL PERSONAL DATA PROTECTION ACT, 2023\n        Ministry of Electronics & Information Technology Section 4 - Grounds for processing personal data\n        A person may process the personal data of a Data Principal only in accordance with the provisions of this Act and for a lawful purpose for which the Data Principal has given consent. Section 8 - General obligations of Data Fiduciary\n        A Data Fiduciary shall protect personal data in its possession or under its control by taking reasonable security safeguards to prevent personal data breach.\n        Every Data Fiduciary shall publish contact details of a Data Protection Officer....",
+  "provisions": [
+    {
+      "section_number": "Section 4",
+      "section_title": "Grounds for processing personal data",
+      "provision_text": "A person may process the personal data of a Data Principal only in accordance with the provisions of this Act and for a lawful purpose for which the Data Principal has given consent.",
+      "obligation_type": "Directory",
+      "penalties": [],
+      "evidence_required": [],
+      "filing_frequency": null
+    },
+    {
+      "section_number": "Section 8",
+      "section_title": "General obligations of Data Fiduciary",
+      "provision_text": "A Data Fiduciary shall protect personal data in its possession or under its control by taking reasonable security safeguards to prevent personal data breach.\n        Every Data Fiduciary shall publish contact details of a Data Protection Officer.",
+      "obligation_type": "Mandatory",
+      "penalties": [],
+      "evidence_required": [],
+      "filing_frequency": null
+    },
+    {
+      "section_number": "Section 33",
+      "section_title": "Penalties",
+      "provision_text": "Failure to take reasonable security safeguards to prevent data breach shall be punishable with a penalty which may extend to ₹250 crore.",
+      "obligation_type": "Mandatory",
+      "penalties": [],
+      "evidence_required": [],
+      "filing_frequency": null
+    }
+  ],
+  "applicable_offerings": [
+    "Regulatory Compliance"
+  ],
+  "applicable_industries": [
+    "IT & Technology"
+  ],
+  "penalties_summary": [
+    "punishable with a penalty which may extend to ₹250 crore",
+    "₹250 crore"
+  ],
+  "statutory_forms": [],
+  "fingerprint": "536e0e640488c90b82a5f0e696267a6b55c60c24187f528fb20de12589590ce8",
+  "extracted_at": "2026-11-07T04:44:50.718744+00:00",
+  "validation_status": "VALIDATED",
+  "extraction_metadata": {
+    "char_count": 843,
+    "word_count": 124,
+    "provisions_count": 3,
+    "penalties_count": 2,
+    "forms_count": 0
+  }
+}

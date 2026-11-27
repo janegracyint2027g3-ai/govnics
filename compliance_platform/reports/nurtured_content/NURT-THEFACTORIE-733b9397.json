@@ -1,0 +1,115 @@
+{
+  "asset_id": "NURT-THEFACTORIE-733b9397",
+  "source_content_id": "EXT-THEFACTORIE-733b9397",
+  "title": "The Factories Act, 1948",
+  "document_type": "Acts",
+  "category_slug": "acts",
+  "issuing_authority": "Ministry of Labour & Employment",
+  "jurisdiction": "India (Central)",
+  "executive_summary": "This authoritative executive briefing analyzes **The Factories Act, 1948**, enforced by the **Ministry of Labour & Employment** across **India (Central)**. The statutory framework establishes key operational requirements across Regulatory Compliance, Labour & Employment, Licensing & Permits. Non-compliance introduces direct penal liabilities including: punishable with imprisonment for a term which may extend to two years or with fine which may extend to one lakh rupees.",
+  "boardroom_impact": "Directors and C-level officers operating within Manufacturing & Industrial face escalating scrutiny under The Factories Act, 1948. Lack of structured internal governance controls and missing statutory registers trigger compounding penalties, show-cause notices, and personal officer-in-default liability.",
+  "plain_english_takeaways": [
+    "**Section 6 (Approval, licensing and registration of factories):** Mandates documented compliance controls and proactive reporting.",
+    "**Section 7A (General duties of the occupier):** Mandates documented compliance controls and proactive reporting.",
+    "**Section 92 (General penalty for offences):** Mandates documented compliance controls and proactive reporting.",
+    "**Penal Risk:** Violations trigger strict financial penalties (punishable with imprisonment for a term which may extend to two years or with fine which may extend to one lakh rupees)."
+  ],
+  "compliance_checklist": [
+    {
+      "step": "1",
+      "action_item": "Implement operational controls for Section 6 - Approval, licensing and registration of factories",
+      "assigned_role": "Legal & Compliance Head",
+      "frequency": "Quarterly",
+      "evidence_required": "Signed Inspection Register / Audit Certificate"
+    },
+    {
+      "step": "2",
+      "action_item": "Implement operational controls for Section 7A - General duties of the occupier",
+      "assigned_role": "Legal & Compliance Head",
+      "frequency": "Quarterly",
+      "evidence_required": "Signed Inspection Register / Audit Certificate"
+    },
+    {
+      "step": "3",
+      "action_item": "Implement operational controls for Section 92 - General penalty for offences",
+      "assigned_role": "Legal & Compliance Head",
+      "frequency": "Quarterly",
+      "evidence_required": "Signed Inspection Register / Audit Certificate"
+    }
+  ],
+  "advisory_faqs": [
+    {
+      "question": "Who does The Factories Act, 1948 apply to?",
+      "answer": "It applies to organizations operating within India (Central), specifically impacting the Manufacturing & Industrial sectors under the supervision of the Ministry of Labour & Employment."
+    },
+    {
+      "question": "What are the consequences of non-compliance under The Factories Act, 1948?",
+      "answer": "Violations can lead to formal statutory inspection, show-cause notices, compounding proceedings, and strict penalties: punishable with imprisonment for a term which may extend to two years or with fine which may extend to one lakh rupees."
+    },
+    {
+      "question": "How can GOVENICS help my organization comply?",
+      "answer": "GOVENICS provides automated statutory registers, calendar alerts, penalty risk quantification, and external audit-readiness reviews tailored for The Factories Act, 1948."
+    }
+  ],
+  "html_article": "\n        <!-- wp:paragraph -->\n        <p class=\"lead\" style=\"font-size: 16px; font-weight: 600; color: #1e293b; line-height: 1.7;\">\n            This authoritative executive briefing analyzes **The Factories Act, 1948**, enforced by the **Ministry of Labour & Employment** across **India (Central)**. The statutory framework establishes key operational requirements across Regulatory Compliance, Labour & Employment, Licensing & Permits. Non-compliance introduces direct penal liabilities including: punishable with imprisonment for a term which may extend to two years or with fine which may extend to one lakh rupees.\n        </p>\n        <!-- /wp:paragraph -->\n\n        <!-- wp:heading {\"level\":2} -->\n        <h2 style=\"color: #0f172a; margin-top: 30px;\">Executive Governance & Leadership Impact</h2>\n        <!-- /wp:heading -->\n\n        <!-- wp:paragraph -->\n        <p style=\"color: #334155; line-height: 1.7;\">Directors and C-level officers operating within Manufacturing & Industrial face escalating scrutiny under The Factories Act, 1948. Lack of structured internal governance controls and missing statutory registers trigger compounding penalties, show-cause notices, and personal officer-in-default liability.</p>\n        <!-- /wp:paragraph -->\n\n        <!-- wp:heading {\"level\":2} -->\n        <h2 style=\"color: #0f172a; margin-top: 30px;\">Statutory Provisions & Obligation Breakdown</h2>\n        <!-- /wp:heading -->\n\n        <!-- wp:table -->\n        <figure class=\"wp-block-table\">\n            <table style=\"width: 100%; border-collapse: collapse; margin-top: 15px;\">\n                <thead>\n                    <tr style=\"background: #f1f5f9; border-bottom: 2px solid #cbd5e1; text-align: left;\">\n                        <th style=\"padding: 10px;\">Section / Rule</th>\n                        <th style=\"padding: 10px;\">Statutory Heading</th>\n                        <th style=\"padding: 10px;\">Obligation</th>\n                        <th style=\"padding: 10px;\">Frequency</th>\n                    </tr>\n                </thead>\n                <tbody>\n                    \n            <tr>\n                <td style=\"font-weight: bold; width: 25%;\">Section 6</td>\n                <td style=\"width: 35%;\">Approval, licensing and registration of factories</td>\n                <td style=\"width: 20%;\"><span class=\"badge\" style=\"background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700;\">Mandatory</span></td>\n                <td style=\"width: 20%;\">Event-Driven</td>\n            </tr>\n            \n            <tr>\n                <td style=\"font-weight: bold; width: 25%;\">Section 7A</td>\n                <td style=\"width: 35%;\">General duties of the occupier</td>\n                <td style=\"width: 20%;\"><span class=\"badge\" style=\"background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700;\">Mandatory</span></td>\n                <td style=\"width: 20%;\">Event-Driven</td>\n            </tr>\n            \n            <tr>\n                <td style=\"font-weight: bold; width: 25%;\">Section 92</td>\n                <td style=\"width: 35%;\">General penalty for offences</td>\n                <td style=\"width: 20%;\"><span class=\"badge\" style=\"background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700;\">Mandatory</span></td>\n                <td style=\"width: 20%;\">Event-Driven</td>\n            </tr>\n            \n                </tbody>\n            </table>\n        </figure>\n        <!-- /wp:table -->\n\n        <!-- wp:heading {\"level\":2} -->\n        <h2 style=\"color: #0f172a; margin-top: 30px;\">Recommended Compliance Action Matrix</h2>\n        <!-- /wp:heading -->\n\n        <!-- wp:table -->\n        <figure class=\"wp-block-table\">\n            <table style=\"width: 100%; border-collapse: collapse; margin-top: 15px;\">\n                <thead>\n                    <tr style=\"background: #f1f5f9; border-bottom: 2px solid #cbd5e1; text-align: left;\">\n                        <th style=\"padding: 10px; width: 6%;\">#</th>\n                        <th style=\"padding: 10px; width: 44%;\">Operational Action Item</th>\n                        <th style=\"padding: 10px; width: 18%;\">Assigned Lead</th>\n                        <th style=\"padding: 10px; width: 14%;\">Frequency</th>\n                        <th style=\"padding: 10px; width: 18%;\">Required Evidence</th>\n                    </tr>\n                </thead>\n                <tbody>\n                    \n            <tr>\n                <td style=\"text-align: center; font-weight: bold;\">1</td>\n                <td>Implement operational controls for Section 6 - Approval, licensing and registration of factories</td>\n                <td><strong>Legal & Compliance Head</strong></td>\n                <td>Quarterly</td>\n                <td style=\"font-size: 12px; color: #475569;\">Signed Inspection Register / Audit Certificate</td>\n            </tr>\n            \n            <tr>\n                <td style=\"text-align: center; font-weight: bold;\">2</td>\n                <td>Implement operational controls for Section 7A - General duties of the occupier</td>\n                <td><strong>Legal & Compliance Head</strong></td>\n                <td>Quarterly</td>\n                <td style=\"font-size: 12px; color: #475569;\">Signed Inspection Register / Audit Certificate</td>\n            </tr>\n            \n            <tr>\n                <td style=\"text-align: center; font-weight: bold;\">3</td>\n                <td>Implement operational controls for Section 92 - General penalty for offences</td>\n                <td><strong>Legal & Compliance Head</strong></td>\n                <td>Quarterly</td>\n                <td style=\"font-size: 12px; color: #475569;\">Signed Inspection Register / Audit Certificate</td>\n            </tr>\n            \n                </tbody>\n            </table>\n        </figure>\n        <!-- /wp:table -->\n\n        <!-- wp:heading {\"level\":2} -->\n        <h2 style=\"color: #0f172a; margin-top: 30px;\">Frequently Asked Questions (Advisory Hub)</h2>\n        <!-- /wp:heading -->\n\n        \n            <div style=\"margin-bottom: 16px; padding: 12px 16px; background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 4px;\">\n                <p style=\"margin: 0 0 6px 0; font-weight: 700; color: #1e293b;\">Q: Who does The Factories Act, 1948 apply to?</p>\n                <p style=\"margin: 0; font-size: 13.5px; color: #475569; line-height: 1.6;\">It applies to organizations operating within India (Central), specifically impacting the Manufacturing & Industrial sectors under the supervision of the Ministry of Labour & Employment.</p>\n            </div>\n            \n            <div style=\"margin-bottom: 16px; padding: 12px 16px; background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 4px;\">\n                <p style=\"margin: 0 0 6px 0; font-weight: 700; color: #1e293b;\">Q: What are the consequences of non-compliance under The Factories Act, 1948?</p>\n                <p style=\"margin: 0; font-size: 13.5px; color: #475569; line-height: 1.6;\">Violations can lead to formal statutory inspection, show-cause notices, compounding proceedings, and strict penalties: punishable with imprisonment for a term which may extend to two years or with fine which may extend to one lakh rupees.</p>\n            </div>\n            \n            <div style=\"margin-bottom: 16px; padding: 12px 16px; background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 4px;\">\n                <p style=\"margin: 0 0 6px 0; font-weight: 700; color: #1e293b;\">Q: How can GOVENICS help my organization comply?</p>\n                <p style=\"margin: 0; font-size: 13.5px; color: #475569; line-height: 1.6;\">GOVENICS provides automated statutory registers, calendar alerts, penalty risk quantification, and external audit-readiness reviews tailored for The Factories Act, 1948.</p>\n            </div>\n            \n\n        <!-- wp:separator -->\n        <hr class=\"wp-block-separator has-alpha-channel-opacity\" style=\"margin: 35px 0;\"/>\n        <!-- /wp:separator -->\n\n        <!-- wp:paragraph -->\n        <div style=\"background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 20px; text-align: center;\">\n            <h3 style=\"margin-top: 0; color: #1e40af;\">Ensure Zero-Penalty Compliance with GOVENICS GRC</h3>\n            <p style=\"margin: 8px 0 16px 0; color: #1e3a8a; font-size: 14px;\">Connect with our senior regulatory practitioners to conduct an audit gap assessment and automate statutory filings.</p>\n            <a href=\"https://govenics.com/contact\" style=\"background: #2563eb; color: #ffffff; padding: 10px 22px; text-decoration: none; border-radius: 6px; font-weight: 700; font-size: 13px; display: inline-block;\">Schedule Advisory Strategy Session</a>\n        </div>\n        <!-- /wp:paragraph -->\n        ",
+  "linkedin_snippets": [
+    "🚨 Regulatory Update: The Factories Act, 1948\n\nEnforced by the Ministry of Labour & Employment, this mandate directly impacts leadership teams across Manufacturing & Industrial.\n\nKey Takeaways for Directors & GRC Officers:\n• **Section 6 (Approval, licensing and registration of factories):** Mandates documented compliance controls and proactive reporting.\n• **Section 7A (General duties of the occupier):** Mandates documented compliance controls and proactive reporting.\n• **Section 92 (General penalty for offences):** Mandates documented compliance controls and proactive reporting.\n\nAre your internal statutory registers and audit papers fully defensible?\n\n👉 Access the complete compliance guide & checklist: https://govenics.com/e-library\n\n#Compliance #GRC #RegulatoryCompliance #EnterpriseRisk #Governance #GOVENICS",
+    "Boardroom Scrutiny Alert: The Factories Act, 1948\n\nNon-compliance with statutory provisions is no longer just an administrative oversight—it creates immediate financial and director penal exposure.\n\nGOVENICS has released an operational checklist covering required statutory forms, filing frequencies, and verification protocols.\n\nRead the full advisory on GOVENICS GRC:\nhttps://govenics.com/e-library\n\n#CorporateGovernance #LegalCompliance #StatutoryAudits"
+  ],
+  "seo_metadata": {
+    "focus_keyword": "The Factories Act, 1948 compliance",
+    "meta_title": "The Factories Act, 1948 | GOVENICS GRC Advisory",
+    "meta_description": "Comprehensive compliance guide for The Factories Act, 1948. Review statutory provisions, penalties, and audit checklists.",
+    "slug": "the-factories-act-1948",
+    "estimated_reading_time_minutes": 3,
+    "canonical_url": "https://govenics.com/e-library/the-factories-act-1948"
+  },
+  "target_offerings": [
+    "Regulatory Compliance",
+    "Labour & Employment",
+    "Licensing & Permits"
+  ],
+  "target_industries": [
+    "Manufacturing & Industrial"
+  ],
+  "knowledge_graph_elements": {
+    "nodes": [
+      {
+        "id": "ACT_EXT-THEFACTORIE-733b9397",
+        "label": "The Factories Act, 1948",
+        "type": "Regulatory_Act",
+        "properties": {
+          "issuing_authority": "Ministry of Labour & Employment",
+          "jurisdiction": "India (Central)",
+          "document_type": "Acts"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "ACT_EXT-THEFACTORIE-733b9397",
+        "target": "OFF_REGULATORY_COMPLIANCE",
+        "relation": "ALIGNED_WITH_OFFERING"
+      },
+      {
+        "source": "ACT_EXT-THEFACTORIE-733b9397",
+        "target": "OFF_LABOUR_&_EMPLOYMENT",
+        "relation": "ALIGNED_WITH_OFFERING"
+      },
+      {
+        "source": "ACT_EXT-THEFACTORIE-733b9397",
+        "target": "OFF_LICENSING_&_PERMITS",
+        "relation": "ALIGNED_WITH_OFFERING"
+      },
+      {
+        "source": "ACT_EXT-THEFACTORIE-733b9397",
+        "target": "IND_MANUFACTURING_&_INDUSTRIAL",
+        "relation": "MANDATED_FOR_INDUSTRY"
+      }
+    ]
+  },
+  "wp_post_id": null,
+  "wp_post_url": null,
+  "publishing_status": "STAGED",
+  "nurtured_at": "2026-11-07T04:45:57.872260+00:00"
+}

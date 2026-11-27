@@ -1,0 +1,567 @@
+{
+  "timestamp": "2026-11-07T09:14:15.159Z",
+  "version": "3.5.0-criticality-exhaustive",
+  "summary": {
+    "ExtremelyCritical": 15,
+    "Critical": 12,
+    "MediumCritical": 12,
+    "ComplianceInformational": 5
+  },
+  "totalProvisionsAudited": 44,
+  "provisions": [
+    {
+      "section": "Section 7A",
+      "title": "General duties of the occupier (Health, Safety & Welfare)",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Fine up to ₹2 Lakhs under Section 92; repeat contravention up to ₹3 Lakhs + ₹1,000/day continuing default.",
+      "criminalProceedings": "Mandatory prosecution of Occupier & Factory Manager; imprisonment for a term up to 2 years (up to 3 years for repeat offences).",
+      "operationsStoppageRisk": "Immediate stop-work orders under Section 40; prohibition of operating hazardous processes; revocation of factory license.",
+      "directorLiability": "Occupier (deemed Director under Sec 2(n)) is personally named as criminal accused in Magistrate court.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 21",
+      "title": "Fencing of dangerous machinery & transmission machinery",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Fine up to ₹2 Lakhs; mandatory minimum ₹25,000 fine in case of fatal or serious bodily injury.",
+      "criminalProceedings": "Rigorous prosecution under Section 92; imprisonment up to 2 years.",
+      "operationsStoppageRisk": "Factory Inspector issues immediate order under Section 40(1) prohibiting use of dangerous transmission machinery or whole plant until safety guards certified.",
+      "directorLiability": "Designated Director / Occupier bears strict criminal vicarious liability.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment"
+      ]
+    },
+    {
+      "section": "Section 7",
+      "title": "Prohibition of emissions/pollutants in excess of CPCB standards",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Fine up to ₹1 Lakh under Sec 15 + ₹5,000/day; National Green Tribunal (NGT) environmental damage compensation running into Crores.",
+      "criminalProceedings": "Cognizable non-bailable prosecution; imprisonment up to 5 years (up to 7 years if default exceeds 1 year).",
+      "operationsStoppageRisk": "Immediate Section 5 closure order: Sealing of factory gates, total shutdown of manufacturing plant, and disconnection of electricity and industrial water supply.",
+      "directorLiability": "Company Directors, Partners, and Unit In-charge deemed criminally guilty under Section 16.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 33A",
+      "title": "Pollution Board closure orders and utility cutoff directions",
+      "tier": "Extremely Critical",
+      "financialPenalties": "CPCB Environmental Damage Compensation (EDC) computed on daily formula running into ₹50 Lakhs to ₹5 Crores.",
+      "criminalProceedings": "Imprisonment for not less than 18 months, extendable to 6 years with fine under Section 41.",
+      "operationsStoppageRisk": "Direct statutory order to close, prohibit or regulate any industry, and direct electricity board/water board to immediately cut off supply.",
+      "directorLiability": "Managing Director and Factory In-Charge personally prosecuted under Section 47.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment"
+      ]
+    },
+    {
+      "section": "Section 31A & Section 21",
+      "title": "Air pollution closure orders and industrial emission prohibitions",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Compounding environmental damages levied by NGT; fine up to ₹10,000 + ₹5,000 per day under Section 37.",
+      "criminalProceedings": "Imprisonment for not less than 1 year and 6 months, extendable to 6 years with fine under Section 37; up to 7 years for repeat default.",
+      "operationsStoppageRisk": "Immediate closure, prohibition or regulation of any industrial operation; immediate cutoff of industrial electricity grid and water supply.",
+      "directorLiability": "Managing Director, Factory In-Charge, and Environmental Head held vicariously guilty under Section 40.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment"
+      ]
+    },
+    {
+      "section": "Rule 4 & Rule 20",
+      "title": "Safe handling, barcoded manifests & containment of hazardous wastes",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Environmental compensation running into ₹1 Crore+ determined by CPCB formula; remediation costs charged as arrears of land revenue.",
+      "criminalProceedings": "Prosecution under Section 15 Environment Protection Act 1986; imprisonment up to 5 years (extendable to 7 years).",
+      "operationsStoppageRisk": "Immediate revocation of authorization; physical sealing of hazardous waste storage yard; order to cease plant operations.",
+      "directorLiability": "Occupier and Unit Head personally prosecuted for illegal dumping or unauthorized transfer.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 8(6)",
+      "title": "Reasonable security safeguards & personal data breach intimation",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Statutory adjudication penalty up to ₹250 Crores for failure to take reasonable security safeguards; penalty up to ₹200 Crores for failure to report breach.",
+      "criminalProceedings": "Civil adjudication under DPDP Act; CERT-In prosecution under Section 70B(7) IT Act (1 year imprisonment for failure to report cybersecurity incident within 6 hours).",
+      "operationsStoppageRisk": "Data Protection Board of India (DPBI) and Central Government can order total blocking of online service or mobile application under Section 37.",
+      "directorLiability": "CISO, General Counsel, and Board of Directors personal oversight failure liabilities.",
+      "enforcementRisks": [
+        "Astronomical / Heavy Financial Penalties",
+        "Company Operations Stoppage / Factory Closure"
+      ]
+    },
+    {
+      "section": "Directions under Sec 70B(7)",
+      "title": "Mandatory 6-Hour Cyber Incident Reporting & 180-Day Log Retention",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Fine up to ₹1 Lakh per default plus civil damages for IT security failure under Section 43A running into Crores.",
+      "criminalProceedings": "Criminal complaint under Section 70B(7) IT Act; imprisonment for a term up to 1 year or fine up to ₹1 Lakh or both for non-compliance with CERT-In directions.",
+      "operationsStoppageRisk": "DoT/CERT-In directive to ISPs for IP/Domain blacklisting and suspension of enterprise gateway peering.",
+      "directorLiability": "CISO, Head of Infrastructure, and Managing Director named in criminal prosecution.",
+      "enforcementRisks": [
+        "Criminal Proceedings & Director Imprisonment",
+        "Company Operations Stoppage / Factory Closure"
+      ]
+    },
+    {
+      "section": "Regulation 2.1 & Section 63",
+      "title": "Mandatory food business licensing & manufacturing thresholds",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Fine up to ₹5 Lakhs for operating without valid license under Section 63; fine up to ₹10 Lakhs for substandard/unsafe food under Section 59.",
+      "criminalProceedings": "Imprisonment up to 6 months for unlicensed operations; imprisonment for 7 years to Life Imprisonment in case of adulteration causing grievous hurt or death.",
+      "operationsStoppageRisk": "Immediate seizure of food stocks, sealing of food processing unit, and immediate revocation of FSSAI License.",
+      "directorLiability": "Nominated Director / Food Safety Officer criminally liable under Section 66.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 27 & Revised Schedule M",
+      "title": "Manufacturing of adulterated/spurious drugs & GMP compliance",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Fine not less than ₹10 Lakhs or 3 times the value of drugs confiscated, whichever is greater, under Section 27(a).",
+      "criminalProceedings": "Cognizable, non-bailable prosecution; rigorous imprisonment for not less than 10 years extendable to Life Imprisonment under Section 27.",
+      "operationsStoppageRisk": "Immediate Stop-Production order issued by CDSCO/State Licensing Authority; cancellation of manufacturing license; national product recall.",
+      "directorLiability": "Manufacturing Chemist, Quality Assurance Head, and Managing Director strictly prosecuted under Section 34.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 132 & Rule 21A",
+      "title": "Fraudulent Input Tax Credit (ITC), Fake Invoicing & GSTIN Cancellation",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Penalty equal to 100% of tax evaded or fraudulent ITC availed under Section 122; 18% statutory interest per annum under Section 50.",
+      "criminalProceedings": "Cognizable and non-bailable arrest under Section 132(1)(i) where tax evasion/bogus ITC exceeds ₹500 Lakhs (₹5 Crores); rigorous imprisonment up to 5 years with fine.",
+      "operationsStoppageRisk": "Immediate suspension of GSTIN under Rule 21A without prior notice; automatic blocking of E-Way Bill portal generation under Rule 138E, completely halting all interstate logistics.",
+      "directorLiability": "Managing Director, CFO, and Authorized Tax Signatories personally arrested by DGGI.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 3 & Section 4",
+      "title": "Offence of Money-Laundering, Provisional Attachment & Confiscation",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Unlimited statutory monetary fine; mandatory confiscation of all proceeds of crime and attached corporate properties under Section 8.",
+      "criminalProceedings": "Non-bailable, cognizable prosecution by Enforcement Directorate; rigorous imprisonment for not less than 3 years extendable to 7 years (up to 10 years under scheduled offences).",
+      "operationsStoppageRisk": "Provisional attachment under Section 5; total freezing of corporate bank accounts, demat accounts, and physical seizure of business premises by ED.",
+      "directorLiability": "Directors, Promoters, and Key Management Personnel personally charged under Section 70; reverse burden of proof on accused under Section 24.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties",
+        "Director Disqualification & Personal Liability"
+      ]
+    },
+    {
+      "section": "Section 447 & Section 448",
+      "title": "Punishment for Corporate Fraud & Wilful Misrepresentation",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Fine not less than the amount involved in the fraud, but extendable up to 3 times the fraud amount.",
+      "criminalProceedings": "Non-bailable, cognizable prosecution investigated by Serious Fraud Investigation Office (SFIO); imprisonment for not less than 6 months extendable to 10 years (minimum 3 years if public interest affected).",
+      "operationsStoppageRisk": "Appointment of government administrator under Section 241/242; freezing of corporate assets by National Company Law Tribunal (NCLT).",
+      "directorLiability": "Lifetime or multi-year disqualification from holding directorships; personal asset disgorgement under Section 212.",
+      "enforcementRisks": [
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties",
+        "Director Disqualification & Personal Liability"
+      ]
+    },
+    {
+      "section": "Paragraph 10.05",
+      "title": "SCOMET Dual-Use Export Licensing & Authorizations",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Penalty up to 5 times the value of export goods or services under FTDR Act Sec 11; multi-crore asset forfeiture under WMD Act.",
+      "criminalProceedings": "Prosecution under Weapons of Mass Destruction (WMD) Act 2005 Section 14: Rigorous imprisonment from 5 years up to Life Imprisonment.",
+      "operationsStoppageRisk": "Cancellation of Importer-Exporter Code (IEC), total freezing of customs clearance, and global trade embargo/blacklisting.",
+      "directorLiability": "Managing Director, Export Manager, and Signatory personal criminal liability.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 6 & Section 8",
+      "title": "Mandatory Fire Safety Certificate (Fire NOC) & Emergency Preparedness",
+      "tier": "Extremely Critical",
+      "financialPenalties": "Penalty up to ₹50,000 plus ₹3,000 per day for continuing non-compliance; property tax attachment.",
+      "criminalProceedings": "Cognizable prosecution under municipal fire acts and Section 304A IPC (culpable homicide by negligence); imprisonment up to 3 years.",
+      "operationsStoppageRisk": "Chief Fire Officer issues immediate sealing notice; cancellation of Occupancy Certificate; evacuation and closure of building/factory premises.",
+      "directorLiability": "Building Occupier, Facility Director, and Managing Director held strictly liable for casualties.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment"
+      ]
+    },
+    {
+      "section": "Section 137 & Section 164(2)",
+      "title": "Filing of Financial Statements (AOC-4) and Annual Return (MGT-7)",
+      "tier": "Critical",
+      "financialPenalties": "Company fine up to ₹2 Lakhs; officer in default fine up to ₹50,000; late fee slab of ₹100 per day of delay per form without ceiling.",
+      "criminalProceedings": "Prosecution under Section 448 for misstatement / willful evasion; summons from Special Court.",
+      "operationsStoppageRisk": "Strike-off of company name from Register of Companies under Section 248; freezing of corporate bank accounts.",
+      "directorLiability": "Disqualification of Directors for 5 continuous years under Section 164(2)(a); debarment from board memberships across all Indian companies.",
+      "enforcementRisks": [
+        "Director Disqualification & Personal Liability",
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 276B & Section 201(1A)",
+      "title": "TDS Deduction and Government Deposit Compliance",
+      "tier": "Critical",
+      "financialPenalties": "1.5% interest per month of delay under Sec 201(1A); 100% penalty equal to tax unpaid under Sec 221; late filing fee ₹200/day.",
+      "criminalProceedings": "Mandatory rigorous imprisonment for not less than 3 months, extendable to 7 years with fine under Section 276B for failure to deposit deducted TDS.",
+      "operationsStoppageRisk": "Income Tax recovery notice under Section 226; attachment of company bank accounts and customer receivables by Tax Recovery Officer (TRO).",
+      "directorLiability": "Managing Director and Principal Officer personally prosecuted in Special Economic Offences Court.",
+      "enforcementRisks": [
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 14 & Section 14B",
+      "title": "Employees' Provident Fund remittance and wage deductions",
+      "tier": "Critical",
+      "financialPenalties": "Damages under Section 14B up to 25% of arrears + penal interest at 12% p.a. under Section 7Q.",
+      "criminalProceedings": "Non-deposit of employee share deducted from wages constitutes Criminal Breach of Trust under IPC Sec 406/409 (imprisonment up to 3 years); Sec 14 prosecution.",
+      "operationsStoppageRisk": "EPFO Recovery Officer attaches company bank accounts; issuance of civil prison detention warrants against directors.",
+      "directorLiability": "All Directors prosecuted as statutory employers under Section 14A.",
+      "enforcementRisks": [
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 85 & Section 85A",
+      "title": "Employees' State Insurance contribution remittance and wage recovery",
+      "tier": "Critical",
+      "financialPenalties": "Interest at 12% p.a. under Section 39(5)(a); statutory damages under Section 85B up to 25% of total contribution arrears.",
+      "criminalProceedings": "Mandatory rigorous imprisonment for not less than 1 year up to 3 years and fine of ₹10,000 under Section 85(i) for failure to pay employee contribution deducted from wages.",
+      "operationsStoppageRisk": "ESIC Authorized Recovery Officer issues Form 56 attaching corporate bank accounts and seizing factory machinery.",
+      "directorLiability": "Directors and designated Principal Officers prosecuted as statutory employers under Section 86.",
+      "enforcementRisks": [
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 6",
+      "title": "Consent architecture and itemized privacy notices",
+      "tier": "Critical",
+      "financialPenalties": "Adjudication by Data Protection Board imposing penalties up to ₹50 Crores for non-compliant consent mechanisms.",
+      "criminalProceedings": "Civil adjudication under DPDP Act; enforceable as civil court decree.",
+      "operationsStoppageRisk": "DPBI can direct Data Fiduciary to suspend or cease processing specific personal data categories.",
+      "directorLiability": "Data Protection Officer (DPO) and Senior Leadership accountability.",
+      "enforcementRisks": [
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Regulation 34(2)(f)",
+      "title": "Annual Report BRSR Core Disclosures & ESG Assurance",
+      "tier": "Critical",
+      "financialPenalties": "SEBI Section 15A penalty up to ₹1 Lakh per day of failure up to a maximum of ₹1 Crore.",
+      "criminalProceedings": "Section 24 SEBI Act prosecution for repeated willful deception.",
+      "operationsStoppageRisk": "Freezing of promoter shareholding; suspension of securities trading on Stock Exchanges (BSE/NSE).",
+      "directorLiability": "Managing Director and CFO regulatory reprimand and fine.",
+      "enforcementRisks": [
+        "Astronomical / Heavy Financial Penalties",
+        "Director Disqualification & Personal Liability"
+      ]
+    },
+    {
+      "section": "Chapter III",
+      "title": "IT Risk, Cyber Security Architecture & Incident Reporting",
+      "tier": "Critical",
+      "financialPenalties": "Monetary penalty under Banking Regulation Act ranging from ₹50 Lakhs to ₹5 Crores for major IT resilience breakdowns.",
+      "criminalProceedings": "Regulatory inquiry; removal of key management personnel under Section 36AA Banking Regulation Act.",
+      "operationsStoppageRisk": "RBI regulatory embargo on onboarding new digital banking customers or issuing new credit cards.",
+      "directorLiability": "Board IT Strategy Committee and CISO direct regulatory accountability.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 13 & Regulation 9",
+      "title": "Export Realization Monitoring (EDPMS) & Authorized Dealer Compliance",
+      "tier": "Critical",
+      "financialPenalties": "Penalty up to 3 times the sum involved in contravention; or up to ₹2 Lakhs where unquantifiable, plus ₹5,000 per day continuing penalty.",
+      "criminalProceedings": "Civil arrest and detention in prison under Section 14 for non-payment of penalty within 90 days of adjudication order.",
+      "operationsStoppageRisk": "Caution-listing of exporter on RBI EDPMS system, preventing commercial banks from handling export bills; freezing of AD bank foreign exchange accounts.",
+      "directorLiability": "Managing Director, CFO, and Partners personally liable under Section 42.",
+      "enforcementRisks": [
+        "Astronomical / Heavy Financial Penalties",
+        "Company Operations Stoppage / Factory Closure"
+      ]
+    },
+    {
+      "section": "Section 4 & Section 26",
+      "title": "Mandatory Internal Complaints Committee (ICC) & Annual POSH Reporting",
+      "tier": "Critical",
+      "financialPenalties": "Fine of ₹50,000 for non-constitution of ICC; double penalty and enhanced punishment for subsequent convictions.",
+      "criminalProceedings": "Prosecution before Metropolitan Magistrate upon failure to rectify following statutory notice.",
+      "operationsStoppageRisk": "Cancellation of business license, revocation of Shops and Establishments registration, or withdrawal of government operating permissions under Section 26(2).",
+      "directorLiability": "Board of Directors and Employer personally liable for statutory default.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Director Disqualification & Personal Liability"
+      ]
+    },
+    {
+      "section": "Section 4(2)(l)(D) & Section 59",
+      "title": "70% Project Escrow Compliance & Mandatory Project Registration",
+      "tier": "Critical",
+      "financialPenalties": "Penalty up to 10% of estimated cost of the real estate project under Section 59(1); up to 5% for false disclosures under Section 60.",
+      "criminalProceedings": "Imprisonment for a term up to 3 years or fine up to 10% of estimated project cost or both under Section 59(2) for operating without RERA registration.",
+      "operationsStoppageRisk": "Immediate revocation of project registration under Section 7; freezing of 70% statutory escrow bank account; total ban on marketing, selling, or booking units.",
+      "directorLiability": "Promoters, Managing Director, and Designated Partners personal criminal liability.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Criminal Proceedings & Director Imprisonment",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 11 & Section 41",
+      "title": "Clinical Establishment Registration & Minimum Infrastructure Standards",
+      "tier": "Critical",
+      "financialPenalties": "Fine up to ₹50,000 for first offence, ₹2 Lakhs for second, and up to ₹5 Lakhs for subsequent contraventions under Section 41.",
+      "criminalProceedings": "Criminal complaint for operating unregistered clinical facility or employing non-registered medical practitioners.",
+      "operationsStoppageRisk": "Immediate sealing of hospital/clinic premises; cancellation of operating license; impounding of clinical and diagnostic machinery.",
+      "directorLiability": "Medical Superintendent, Managing Trustee, and Hospital Directors personally liable.",
+      "enforcementRisks": [
+        "Company Operations Stoppage / Factory Closure",
+        "Astronomical / Heavy Financial Penalties"
+      ]
+    },
+    {
+      "section": "Section 9",
+      "title": "Furnishing emergency information regarding accident or emissions",
+      "tier": "Critical",
+      "financialPenalties": "Remediation cost recoverable as arrears of land revenue; fine up to ₹1 Lakh.",
+      "criminalProceedings": "Prosecution under Section 15 for failure to report; imprisonment up to 5 years.",
+      "operationsStoppageRisk": "SPCB inspection summons and emergency remediation orders.",
+      "directorLiability": "Occupier and Unit In-charge.",
+      "enforcementRisks": [
+        "Criminal Proceedings & Director Imprisonment"
+      ]
+    },
+    {
+      "section": "Rule 4 & Section 135(7)",
+      "title": "CSR Implementation, Unspent CSR Escrow & Form CSR-1 Registration",
+      "tier": "Medium Critical",
+      "financialPenalties": "Section 135(7): Penalty up to twice the unspent amount or ₹1 Crore (whichever is less); officer in default fine up to ₹2 Lakhs.",
+      "criminalProceedings": "Decriminalized to civil monetary penalty under Companies Amendment Act 2020.",
+      "operationsStoppageRisk": "No physical stoppage, but triggers MCA scrutiny notice and loss of good standing status.",
+      "directorLiability": "CSR Committee members and CFO penalty.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Rule 8",
+      "title": "CSR Reporting and Board Report Annexure Disclosures",
+      "tier": "Medium Critical",
+      "financialPenalties": "Penalties for defective Board's Report under Section 134(8): Company fine ₹3 Lakhs, every officer fine ₹50,000.",
+      "criminalProceedings": "Civil adjudication by ROC Adjudicating Officer.",
+      "operationsStoppageRisk": "None.",
+      "directorLiability": "Board of Directors signing the annual report.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 173 & Section 118",
+      "title": "Board Meetings, 120-Day Maximum Interval & Minutes Maintenance",
+      "tier": "Medium Critical",
+      "financialPenalties": "Penalty of ₹25,000 on every officer of the company who is in default under Section 173(4); company fine ₹25,000 for minutes default.",
+      "criminalProceedings": "Civil adjudication by ROC Adjudicating Officer.",
+      "operationsStoppageRisk": "Invalidation of Board resolutions passed without valid notice or quorum; shareholder injunction.",
+      "directorLiability": "Company Secretary and Directors participating in default.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 15 & Section 16",
+      "title": "45-Day MSME Payment Timeline & Form MSME-1 Bi-Annual Return",
+      "tier": "Medium Critical",
+      "financialPenalties": "Mandatory compound interest with monthly rests at 3 times the Bank Rate notified by RBI; Section 405 Companies Act fine ₹20,000 + ₹1,000/day for failure to file MSME-1.",
+      "criminalProceedings": "Decriminalized civil adjudication by Registrar of Companies.",
+      "operationsStoppageRisk": "MSME Facilitation Council (MSEFC) award enforceable as civil court decree against corporate bank accounts.",
+      "directorLiability": "Officer in default fine up to ₹3 Lakhs under Companies Act Section 405.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 6 & Section 54",
+      "title": "Statutory Minimum Wage Payment & Timely Wage Disbursement",
+      "tier": "Medium Critical",
+      "financialPenalties": "Fine up to ₹50,000 under Section 54(1); repeat offence within 5 years attracts fine up to ₹1 Lakh.",
+      "criminalProceedings": "Imprisonment for a term up to 3 months for repeat conviction under Section 54(2).",
+      "operationsStoppageRisk": "Recovery citation issued by Labour Commissioner to District Collector as arrears of land revenue.",
+      "directorLiability": "Occupier, HR Head, and Payroll Manager named in complaint.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 53 & Section 133",
+      "title": "Pro-Rata Gratuity for Fixed-Term Employees & Payment Within 30 Days",
+      "tier": "Medium Critical",
+      "financialPenalties": "Compound interest at 10% p.a. for delayed disbursement; fine up to ₹20,000 under Section 133.",
+      "criminalProceedings": "Prosecution before Magistrate for wilful default; imprisonment up to 1 year.",
+      "operationsStoppageRisk": "Controlling Authority issues certificate for recovery as arrears of land revenue.",
+      "directorLiability": "Employer and Unit HR Head accountability.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 9(3)",
+      "title": "Reverse Charge Mechanism (RCM) Mandatory Cash Ledger Payment",
+      "tier": "Medium Critical",
+      "financialPenalties": "Interest at 18% p.a. under Section 50; Section 73 demand plus penalty up to 10% of tax or ₹10,000.",
+      "criminalProceedings": "None if tax and interest discharged upon discovery.",
+      "operationsStoppageRisk": "None unless tax demand exceeds statutory threshold.",
+      "directorLiability": "CFO and Finance Manager reconciliation accountability.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 6",
+      "title": "Intimation of commencement of business (Form F)",
+      "tier": "Medium Critical",
+      "financialPenalties": "Section 29: Fine up to ₹1 Lakh; continuing contravention daily fine up to ₹1,000/day.",
+      "criminalProceedings": "Prosecution before Judicial Magistrate First Class in case of uncompounded default.",
+      "operationsStoppageRisk": "Notice to suspend commercial operations if establishment fails to register after inspection notice.",
+      "directorLiability": "Employer / Managing Director financial liability.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 13",
+      "title": "Working hours, spread-over, and mandatory overtime wages",
+      "tier": "Medium Critical",
+      "financialPenalties": "Double normal wages payable for overtime; Section 29 penalty up to ₹1 Lakh.",
+      "criminalProceedings": "Compounded fine by Labour Officer; repeat default referred to Magistrate.",
+      "operationsStoppageRisk": "None.",
+      "directorLiability": "Unit HR & Payroll Manager accountability.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 40-B & MH Rule 68",
+      "title": "Mandatory Appointment of Certified Safety Officers (Threshold ≥500/1,000)",
+      "tier": "Medium Critical",
+      "financialPenalties": "Fine up to ₹2 Lakhs under Section 92; recurring daily penalty for failure to rectify within 30 days.",
+      "criminalProceedings": "Complaint before Chief Judicial Magistrate by State Factory Inspector.",
+      "operationsStoppageRisk": "Inspector issues improvement notice requiring compliance within 30 days prior to work stoppage.",
+      "directorLiability": "Occupier and Factory Manager administrative liability.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Chapter V",
+      "title": "Third-Party Technology Vendor Risk and Due Diligence",
+      "tier": "Medium Critical",
+      "financialPenalties": "Regulatory supervisory reprimand and directive to terminate non-compliant vendor contracts.",
+      "criminalProceedings": "None.",
+      "operationsStoppageRisk": "Mandatory termination of outsourced technology service provider.",
+      "directorLiability": "Chief Information Officer / Head of Procurement.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Regulation 2.2",
+      "title": "Food Recall Management and Traceability Records",
+      "tier": "Medium Critical",
+      "financialPenalties": "Failure to maintain records fine up to ₹2 Lakhs under Section 58 FSSAI Act.",
+      "criminalProceedings": "None if recall voluntarily executed within statutory timeframe.",
+      "operationsStoppageRisk": "Recall notice for affected batch.",
+      "directorLiability": "Quality Assurance Lead.",
+      "enforcementRisks": [
+        "Daily Compounding Surcharges & Slabs"
+      ]
+    },
+    {
+      "section": "Section 11",
+      "title": "Cleanliness and industrial waste disposal registers",
+      "tier": "Compliance & Informational",
+      "financialPenalties": "Inspector observation notice; fine up to ₹10,000 upon failure to rectify within 30 days.",
+      "criminalProceedings": "None (procedural compoundable improvement notice).",
+      "operationsStoppageRisk": "None.",
+      "directorLiability": "Factory Manager procedural maintenance.",
+      "enforcementRisks": []
+    },
+    {
+      "section": "Section 88 & Secretarial Standards",
+      "title": "Maintenance of Statutory Registers (Members MGT-1, Debentures MGT-2)",
+      "tier": "Compliance & Informational",
+      "financialPenalties": "Company fine ₹3 Lakhs; officer fine ₹50,000 + ₹1,000/day under Section 88(5).",
+      "criminalProceedings": "Compoundable civil penalty by ROC Adjudicating Officer.",
+      "operationsStoppageRisk": "None.",
+      "directorLiability": "Company Secretary / Compliance Officer.",
+      "enforcementRisks": []
+    },
+    {
+      "section": "Circular Clause 3",
+      "title": "Value Chain Supplier ESG Assessment Framework",
+      "tier": "Compliance & Informational",
+      "financialPenalties": "Disclosure observations by Stock Exchange compliance desk.",
+      "criminalProceedings": "None.",
+      "operationsStoppageRisk": "None.",
+      "directorLiability": "ESG Committee oversight.",
+      "enforcementRisks": []
+    },
+    {
+      "section": "Paragraph 10.06",
+      "title": "Internal Compliance Programme (ICP) for Exporters",
+      "tier": "Compliance & Informational",
+      "financialPenalties": "Procedural requirement to qualify for bulk export licensing (GAEC).",
+      "criminalProceedings": "None.",
+      "operationsStoppageRisk": "None.",
+      "directorLiability": "Export Compliance Lead.",
+      "enforcementRisks": []
+    },
+    {
+      "section": "Section 15",
+      "title": "Mandatory Registration of Commercial Establishment in Delhi",
+      "tier": "Compliance & Informational",
+      "financialPenalties": "Fine up to ₹5,000 per default; continuing default ₹500 per day.",
+      "criminalProceedings": "None for timely rectified procedural filing.",
+      "operationsStoppageRisk": "None.",
+      "directorLiability": "Employer / Business Owner procedural registration.",
+      "enforcementRisks": []
+    }
+  ]
+}

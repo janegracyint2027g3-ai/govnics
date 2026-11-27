@@ -176,6 +176,13 @@ export default function DashboardPage() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3">
                 <Link
+                  to="/grc/overview"
+                  className="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold tracking-wide shadow-lg shadow-indigo-600/30 transition-all flex items-center gap-2 hover:scale-[1.02]"
+                >
+                  <BarChart3 className="w-4 h-4" />
+                  <span>GRC Executive Hub</span>
+                </Link>
+                <Link
                   to="/compliance-assessment"
                   className="px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold tracking-wide shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2 hover:scale-[1.02]"
                 >
@@ -190,6 +197,42 @@ export default function DashboardPage() {
                   <span>Edit Profile</span>
                 </button>
               </div>
+            </div>
+          </div>
+
+          {/* ─── Compliance Management Quick Navigation ─── */}
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                Compliance Management Modules
+              </span>
+              <Link to="/grc/overview" className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+                Open Executive Overview <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { to: "/grc/overview", label: "Overview" },
+                { to: "/compliance-assessment", label: "Checklist" },
+                { to: "/grc/assessments", label: "Assessments" },
+                { to: "/grc/gap-analysis", label: "Gap Analysis" },
+                { to: "/grc/risk-register", label: "Risk Register" },
+                { to: "/grc/remediation", label: "CAPA" },
+                { to: "/grc/evidence", label: "Evidence" },
+                { to: "/grc/regulatory-monitoring", label: "Regulatory Monitoring" },
+                { to: "/grc/department-scorecards", label: "Dept Scorecards" },
+                { to: "/grc/company-scorecards", label: "Company Scorecard" },
+                { to: "/grc/reports", label: "Reports" },
+                { to: "/grc/audit-trail", label: "Audit Trail" },
+              ].map((nav) => (
+                <Link
+                  key={nav.to}
+                  to={nav.to}
+                  className="px-3 py-1.5 bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-slate-700 hover:text-indigo-700 rounded-lg text-xs font-semibold transition-colors"
+                >
+                  {nav.label}
+                </Link>
+              ))}
             </div>
           </div>
 

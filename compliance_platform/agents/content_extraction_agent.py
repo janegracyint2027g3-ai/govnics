@@ -539,3 +539,4 @@ if __name__ == "__main__":
         """
         rec = agent.extract_from_text(demo_text, title="Digital Personal Data Protection Act, 2023")
         print(f"Self-test success: {rec.title} ({rec.content_id}) -> {len(rec.provisions)} provisions, {len(rec.penalties_summary)} penalties.")
+

@@ -1,0 +1,55 @@
+{
+  "content_id": "EXT-EMPLOYEESP-f792ed02",
+  "source_type": "TEXT",
+  "source_origin": "Raw Text Input",
+  "title": "Employees' Provident Funds Act, 1952",
+  "document_type": "Acts",
+  "issuing_authority": "Ministry of Labour & Employment",
+  "jurisdiction": "India (Central)",
+  "government_level": "Central",
+  "enactment_year": 1952,
+  "effective_date": null,
+  "clean_text": "THE EMPLOYEES' PROVIDENT FUNDS AND MISCELLANEOUS PROVISIONS ACT, 1952\nMinistry of Labour & Employment\n\nSection 6 - Contributions and matters which may be provided for in Schemes\nThe contribution which shall be paid by the employer to the Fund shall be ten per cent. of the basic wages, dearness allowance and retaining allowance.\n\nSection 14 - Penalties\nWhoever, for the purpose of avoiding any payment to be made, knowingly makes or causes to be made any false statement or false representation shall be punishable with imprisonment for a term which may extend to one year, or with fine of ₹5,000, or with both.",
+  "summary": "THE EMPLOYEES' PROVIDENT FUNDS AND MISCELLANEOUS PROVISIONS ACT, 1952\nMinistry of Labour & Employment Section 6 - Contributions and matters which may be provided for in Schemes\nThe contribution which shall be paid by the employer to the Fund shall be ten per cent. of the basic wages, dearness allowance and retaining allowance. Section 14 - Penalties\nWhoever, for the purpose of avoiding any payment to be made, knowingly makes or causes to be made any false statement or false representation shall be punishable with imprisonment for a term which may extend to one year, or with fine of ₹5,000, or with both....",
+  "provisions": [
+    {
+      "section_number": "Section 6",
+      "section_title": "Contributions and matters which may be provided for in Schemes",
+      "provision_text": "The contribution which shall be paid by the employer to the Fund shall be ten per cent. of the basic wages, dearness allowance and retaining allowance.",
+      "obligation_type": "Mandatory",
+      "penalties": [],
+      "evidence_required": [],
+      "filing_frequency": null
+    },
+    {
+      "section_number": "Section 14",
+      "section_title": "Penalties",
+      "provision_text": "Whoever, for the purpose of avoiding any payment to be made, knowingly makes or causes to be made any false statement or false representation shall be punishable with imprisonment for a term which may extend to one year, or with fine of ₹5,000, or with both.",
+      "obligation_type": "Mandatory",
+      "penalties": [],
+      "evidence_required": [],
+      "filing_frequency": null
+    }
+  ],
+  "applicable_offerings": [
+    "Labour & Employment"
+  ],
+  "applicable_industries": [
+    "Cross-Industry"
+  ],
+  "penalties_summary": [
+    "punishable with imprisonment for a term which may extend to one year, or with fine of ₹5,000, or with both",
+    "₹5,000,"
+  ],
+  "statutory_forms": [],
+  "fingerprint": "f792ed029c1a95ce0eb2e66a064e21ece566cf905f47e0b7c16befd0081bd376",
+  "extracted_at": "2026-11-07T04:50:36.105994+00:00",
+  "validation_status": "VALIDATED",
+  "extraction_metadata": {
+    "char_count": 612,
+    "word_count": 103,
+    "provisions_count": 2,
+    "penalties_count": 2,
+    "forms_count": 0
+  }
+}

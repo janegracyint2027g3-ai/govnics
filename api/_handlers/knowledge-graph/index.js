@@ -9,6 +9,7 @@ import {
   traverseGraph,
   getEntityDossier,
   getGraphAnalytics,
+  getCriticalityMatrix,
   exportKnowledgeGraph
 } from '../../_lib/knowledge-graph/knowledgeGraphService.js';
 
@@ -81,6 +82,10 @@ export default async function knowledgeGraphHandler(req, res) {
         industry: qp.get('industry') || null,
         offering: qp.get('offering') || null,
         authority: qp.get('authority') || null,
+        criticality: qp.get('criticality') || null,
+        stoppage: qp.get('stoppage') === 'true' || qp.get('stoppage') === '1',
+        criminal: qp.get('criminal') === 'true' || qp.get('criminal') === '1',
+        penalty: qp.get('penalty') === 'true' || qp.get('penalty') === '1',
         limit: Math.min(parseInt(qp.get('limit') || '50', 10), 200)
       };
       const result = searchKnowledgeGraph(opts);
@@ -92,6 +97,13 @@ export default async function knowledgeGraphHandler(req, res) {
       if (method !== 'GET') return errorResponse(res, 'Method Not Allowed', 405);
       const analytics = getGraphAnalytics();
       return successResponse(res, analytics);
+    }
+
+    // ── GET /api/knowledge-graph/matrix ── criticality classification matrix ──
+    if (sub === 'matrix') {
+      if (method !== 'GET') return errorResponse(res, 'Method Not Allowed', 405);
+      const matrix = getCriticalityMatrix();
+      return successResponse(res, matrix);
     }
 
     // ── GET /api/knowledge-graph/export?format=json|cypher|adjacency ────────
@@ -161,3 +173,4 @@ export default async function knowledgeGraphHandler(req, res) {
     return errorResponse(res, 'Internal server error in Knowledge Graph API', 500, err.message);
   }
 }
+

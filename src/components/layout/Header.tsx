@@ -612,6 +612,36 @@ export const Header = () => {
                     <CheckSquare className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Compliance Checklist</span>
                   </Link>
+                  <div className="pt-1.5 mt-1 border-t border-slate-100">
+                    <div className="px-1.5 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
+                      Compliance Management
+                    </div>
+                    <div className="grid grid-cols-1 gap-0.5 max-h-52 overflow-y-auto">
+                      {[
+                        { to: "/grc/overview", label: "Compliance Overview" },
+                        { to: "/grc/assessments", label: "Assessments" },
+                        { to: "/grc/gap-analysis", label: "Gap Analysis" },
+                        { to: "/grc/risk-register", label: "Risk Assessment" },
+                        { to: "/grc/remediation", label: "Remediation & CAPA" },
+                        { to: "/grc/evidence", label: "Evidence Repository" },
+                        { to: "/grc/regulatory-monitoring", label: "Regulatory Monitoring" },
+                        { to: "/grc/department-scorecards", label: "Department Scorecards" },
+                        { to: "/grc/company-scorecards", label: "Company Scorecards" },
+                        { to: "/grc/reports", label: "Reports & Analytics" },
+                        { to: "/grc/audit-trail", label: "Audit Trail" },
+                      ].map(item => (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          onClick={() => setProfileDropdownOpen(false)}
+                          className="flex items-center gap-2 px-1.5 py-1 rounded-lg hover:bg-indigo-50 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 transition-colors"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+                          <span>{item.label}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                   <Link 
                     to="/sgrc/e-library" 
                     onClick={() => setProfileDropdownOpen(false)}
@@ -981,6 +1011,12 @@ export const Header = () => {
                   <button className="w-full py-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
                     <CheckSquare className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Compliance Checklist</span>
+                  </button>
+                </Link>
+                <Link to="/grc/overview" onClick={() => setMobileOpen(false)} className="w-full block">
+                  <button className="w-full py-2.5 bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
+                    <span>Compliance Management Hub</span>
                   </button>
                 </Link>
                 <Link to="/sgrc/e-library" onClick={() => setMobileOpen(false)} className="w-full block">

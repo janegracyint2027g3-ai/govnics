@@ -524,3 +524,4 @@ if __name__ == "__main__":
         print(f"Checklist items generated: {len(asset.compliance_checklist)}")
         print(f"Advisory FAQs generated: {len(asset.advisory_faqs)}")
         print(f"LinkedIn snippets generated: {len(asset.linkedin_snippets)}")
+
