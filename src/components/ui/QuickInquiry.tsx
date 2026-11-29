@@ -60,32 +60,24 @@ export const QuickInquiry = () => {
 
     setSubmitting(true);
 
-    const webhookUrl = import.meta.env.VITE_TELEMETRY_WEBHOOK_URL;
-    if (webhookUrl) {
-      try {
-        await fetch(webhookUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            sheetName: "Inbound_Leads",
-            table: "Inbound_Leads",
-            "Full Name": form.name.trim(),
-            "Email": form.email.trim(),
-            "Phone": form.mobile.trim(),
-            "Company": form.company.trim() || "Not specified",
-            "Requirement": "Quick Architecture Inquiry",
-            "Lead Source": "Quick Inquiry Floating Widget",
-            "Source Page": window.location.pathname,
-            "Timestamp": new Date().toISOString(),
-          }),
-        });
-      } catch (err) {
-        console.warn("Quick inquiry submission error:", err);
-      }
-    } else {
-      // Simulate network latency if webhook is absent
-      await new Promise(r => setTimeout(r, 600));
+    try {
+      await fetch("/api/supabase/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          table: "Inbound_Leads",
+          "Full Name": form.name.trim(),
+          "Email": form.email.trim(),
+          "Phone": form.mobile.trim(),
+          "Company": form.company.trim() || "Not specified",
+          "Requirement": "Quick Architecture Inquiry",
+          "Lead Source": "Quick Inquiry Floating Widget",
+          "Source Page": window.location.pathname,
+          "Timestamp": new Date().toISOString(),
+        }),
+      });
+    } catch (err) {
+      console.warn("Quick inquiry submission error:", err);
     }
 
     setSubmitting(false);

@@ -1,0 +1,258 @@
+{
+  "batch_id": "batch-66ceff30978a",
+  "mode": "dry_run",
+  "generated_at": "2026-11-29T11:06:22.982185+00:00",
+  "totals": {
+    "worksheets": 27,
+    "source_rows": 1417,
+    "migrated_rows": 1417,
+    "duplicate_candidates": 0,
+    "failed_rows": 0
+  },
+  "worksheets": [
+    {
+      "worksheet_name": "ContactForm",
+      "destination_table": "leads",
+      "source_row_count": 1,
+      "migrated_count": 1,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "User_Sessions",
+      "destination_table": "user_sessions",
+      "source_row_count": 5,
+      "migrated_count": 5,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "User Sessions",
+      "destination_table": "user_sessions",
+      "source_row_count": 1,
+      "migrated_count": 1,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "App Tokens",
+      "destination_table": "app_tokens",
+      "source_row_count": 6,
+      "migrated_count": 6,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Analytics_Email_Log",
+      "destination_table": "automation_logs",
+      "source_row_count": 34,
+      "migrated_count": 34,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Inbound_Leads",
+      "destination_table": "leads",
+      "source_row_count": 6,
+      "migrated_count": 6,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Course_Enquiries",
+      "destination_table": "course_enquiries",
+      "source_row_count": 0,
+      "migrated_count": 0,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Strategy_Session_Bookings",
+      "destination_table": "strategy_sessions",
+      "source_row_count": 7,
+      "migrated_count": 7,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Consultation_Requests",
+      "destination_table": "consultation_requests",
+      "source_row_count": 2,
+      "migrated_count": 2,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Partner_Applications",
+      "destination_table": "partner_applications",
+      "source_row_count": 0,
+      "migrated_count": 0,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Career_Applications",
+      "destination_table": "career_applications",
+      "source_row_count": 0,
+      "migrated_count": 0,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Google_Ad_Leads",
+      "destination_table": "leads",
+      "source_row_count": 0,
+      "migrated_count": 0,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Behavior_Metrics",
+      "destination_table": "behavioral_metrics",
+      "source_row_count": 2,
+      "migrated_count": 2,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Registered_Users",
+      "destination_table": "registrations",
+      "source_row_count": 9,
+      "migrated_count": 9,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "User_Logins",
+      "destination_table": "user_logins",
+      "source_row_count": 24,
+      "migrated_count": 24,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Estimator_Calculations",
+      "destination_table": "estimator_calculations",
+      "source_row_count": 0,
+      "migrated_count": 0,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Chatbot_Leads",
+      "destination_table": "chatbot_leads",
+      "source_row_count": 7,
+      "migrated_count": 7,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Exit_Intent_Feedback",
+      "destination_table": "exit_intent_feedback",
+      "source_row_count": 0,
+      "migrated_count": 0,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "User_Behavior",
+      "destination_table": "behavioral_metrics",
+      "source_row_count": 5,
+      "migrated_count": 5,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Engagement_Metrics",
+      "destination_table": "behavioral_metrics",
+      "source_row_count": 0,
+      "migrated_count": 0,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Weekly_Reports",
+      "destination_table": "weekly_reports",
+      "source_row_count": 2,
+      "migrated_count": 2,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Monthly_Reports",
+      "destination_table": "monthly_reports",
+      "source_row_count": 2,
+      "migrated_count": 2,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Database_Summary",
+      "destination_table": "database_summary",
+      "source_row_count": 16,
+      "migrated_count": 16,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Daily_Reports",
+      "destination_table": "daily_reports",
+      "source_row_count": 4,
+      "migrated_count": 4,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "Traffic_Analytics",
+      "destination_table": "traffic_analytics",
+      "source_row_count": 1284,
+      "migrated_count": 1284,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "youtube_lead",
+      "destination_table": "leads",
+      "source_row_count": 0,
+      "migrated_count": 0,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    },
+    {
+      "worksheet_name": "linkedin_lead",
+      "destination_table": "leads",
+      "source_row_count": 0,
+      "migrated_count": 0,
+      "skipped_count": 0,
+      "duplicate_candidates": 0,
+      "failed_count": 0
+    }
+  ],
+  "failures": []
+}

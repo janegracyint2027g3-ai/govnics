@@ -268,9 +268,6 @@ const getGeoLocation = async (): Promise<GeoInfo> => {
 };
 
 const dispatchWebhook = async (evt: GrcAnalyticsEvent) => {
-  const webhookUrl = import.meta.env.VITE_TELEMETRY_WEBHOOK_URL;
-  if (!webhookUrl) return;
-
   const geo = await getGeoLocation();
   let payload: Record<string, any> = {};
 
@@ -403,16 +400,19 @@ const dispatchWebhook = async (evt: GrcAnalyticsEvent) => {
   }
 
   try {
-    await fetch(webhookUrl, {
+    const endpoint =
+      evt.type === "form_submit" || evt.type === "estimator_calc"
+        ? "/api/supabase/submit"
+        : "/api/supabase/track";
+    await fetch(endpoint, {
       method: "POST",
-      mode: "no-cors",
       headers: {
         "Content-Type": "application/json"
       },
       body: JSON.stringify(payload)
     });
   } catch (err) {
-    console.warn("Failed to dispatch telemetry to Google Sheets Webhook:", err);
+    console.warn("Failed to dispatch telemetry to Supabase API:", err);
   }
 };
 

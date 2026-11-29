@@ -123,15 +123,12 @@ export default function CareersPage() {
     };
 
     try {
-      const webhookUrl = import.meta.env.VITE_TELEMETRY_WEBHOOK_URL;
-      if (!webhookUrl) throw new Error("Webhook URL not found");
-
-      await fetch(webhookUrl, {
+      const res = await fetch("/api/supabase/submit", {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
+      if (!res.ok) throw new Error("Submission failed");
       
       setIsSubmitted(true);
     } catch (err) {

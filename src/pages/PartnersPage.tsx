@@ -312,33 +312,28 @@ export default function PartnersPage() {
     if (!validateForm()) return;
     setIsSubmitting(true);
 
-    const webhookUrl = import.meta.env.VITE_TELEMETRY_WEBHOOK_URL;
-    if (webhookUrl) {
-      try {
-        await fetch(webhookUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            sheetName: "Partner_Applications",
-            table: "Partner_Applications",
-            "Full Name": formData.name,
-            "Email": formData.email,
-            "Company": formData.company,
-            "Designation": formData.designation,
-            "Phone": formData.phone,
-            "Location": formData.location,
-            "Partnership Type": formData.partnershipType,
-            "Message": formData.message,
-            "Source Page": "/partners",
-            "Lead Source": "Partners Page — Alliance Application Form",
-            "Lead Status": "New Application",
-            "Timestamp": new Date().toISOString(),
-          }),
-        });
-      } catch (err) {
-        console.warn("Partner form submission error:", err);
-      }
+    try {
+      await fetch("/api/supabase/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          table: "Partner_Applications",
+          "Full Name": formData.name,
+          "Email": formData.email,
+          "Company": formData.company,
+          "Designation": formData.designation,
+          "Phone": formData.phone,
+          "Location": formData.location,
+          "Partnership Type": formData.partnershipType,
+          "Message": formData.message,
+          "Source Page": "/partners",
+          "Lead Source": "Partners Page — Alliance Application Form",
+          "Lead Status": "New Application",
+          "Timestamp": new Date().toISOString(),
+        }),
+      });
+    } catch (err) {
+      console.warn("Partner form submission error:", err);
     }
 
     setIsSubmitting(false);

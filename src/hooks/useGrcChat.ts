@@ -259,9 +259,6 @@ export const useGrcChat = () => {
   };
 
   const submitLeadToSheets = async (name: string, email: string, phone: string, topic: string) => {
-    const webhookUrl = import.meta.env.VITE_TELEMETRY_WEBHOOK_URL;
-    if (!webhookUrl) return;
-
     let ip = "Unknown IP";
     let location = "Unknown Location";
 
@@ -300,9 +297,8 @@ export const useGrcChat = () => {
     };
 
     try {
-      await fetch(webhookUrl, {
+      await fetch("/api/supabase/submit", {
         method: "POST",
-        mode: "no-cors",
         headers: {
           "Content-Type": "application/json"
         },

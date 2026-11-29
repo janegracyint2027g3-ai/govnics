@@ -53,34 +53,30 @@ export const GrcContact = () => {
       message: formData.requirement
     });
 
-    const webhookUrl = import.meta.env.VITE_TELEMETRY_WEBHOOK_URL;
-    if (webhookUrl) {
-      try {
-        await fetch(webhookUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            sheetName: "Consultation_Requests",
-            table: "Consultation_Requests",
-            "Full Name": formData.name,
-            "Email": formData.email,
-            "Phone": formData.phone,
-            "Company": formData.org,
-            "Industry": formData.industry,
-            "Company Size": formData.companySize,
-            "Offerings": formData.offering,
-            "Functional Areas": functionalAreasStr,
-            "Audit Scope": `${formData.offering} (${functionalAreasStr})`,
-            "Timeline": selectedTime || "Earliest Available",
-            "Message": formData.requirement,
-            "Lead Source": "Schedule GRC Audit Form",
-            Timestamp: new Date().toISOString(),
-          }),
-        });
-      } catch (err) {
-        console.error("Consultation request webhook error:", err);
-      }
+    try {
+      await fetch("/api/supabase/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          table: "Consultation_Requests",
+          "Full Name": formData.name,
+          "Email": formData.email,
+          "Phone": formData.phone,
+          "Company": formData.org,
+          "Industry": formData.industry,
+          "Company Size": formData.companySize,
+          "Offerings": formData.offering,
+          "Functional Areas": functionalAreasStr,
+          "Audit Scope": `${formData.offering} (${functionalAreasStr})`,
+          "Timeline": selectedTime || "Earliest Available",
+          "Message": formData.requirement,
+          "Lead Source": "Schedule GRC Audit Form",
+          sourcePage: window.location.pathname,
+          Timestamp: new Date().toISOString(),
+        }),
+      });
+    } catch (err) {
+      console.error("Consultation request submission error:", err);
     }
 
     setSubmitting(false);

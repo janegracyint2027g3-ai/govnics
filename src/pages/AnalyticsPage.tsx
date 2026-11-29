@@ -31,6 +31,7 @@ import {
 export default function AnalyticsPage() {
   const [events, setEvents] = useState<GrcAnalyticsEvent[]>([]);
   const [summary, setSummary] = useState<any>(null);
+  const [supabaseStats, setSupabaseStats] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<"analytics" | "data_sheet" | "leads_sheet">("analytics");
   
   // Filtering & Pagination for Data Sheet
@@ -59,6 +60,14 @@ export default function AnalyticsPage() {
     // Sort reverse chronological
     setEvents([...rawEvents].reverse());
     setSummary(getAnalyticsSummary());
+    fetch("/api/supabase/analytics?page=1&limit=25")
+      .then((r) => r.json())
+      .then((json) => {
+        if (json?.success && json.summary) {
+          setSupabaseStats(json.summary);
+        }
+      })
+      .catch(() => {});
   };
 
   useEffect(() => {
@@ -246,6 +255,22 @@ export default function AnalyticsPage() {
         <div className="absolute bottom-0 left-1/3 w-[300px] h-[300px] bg-indigo-700/10 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="container mx-auto px-6 relative">
+          {supabaseStats && (
+            <div className="mb-6 bg-emerald-950/50 border border-emerald-500/30 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
+              <div className="flex items-center gap-2 font-bold text-emerald-300">
+                <Database className="w-4 h-4 text-emerald-400" />
+                <span>Supabase PostgreSQL Live Telemetry</span>
+              </div>
+              <div className="flex flex-wrap gap-5 text-slate-300 font-semibold">
+                <span>Visitors: <strong className="text-white">{supabaseStats.totalVisitors}</strong></span>
+                <span>Leads: <strong className="text-white">{supabaseStats.totalLeads}</strong></span>
+                <span>Consultations: <strong className="text-white">{supabaseStats.consultationRequests}</strong></span>
+                <span>Strategy Sessions: <strong className="text-white">{supabaseStats.strategySessions}</strong></span>
+                <span>Registrations: <strong className="text-white">{supabaseStats.registrations}</strong></span>
+                <span>Conversion: <strong className="text-emerald-300">{supabaseStats.conversionRate}%</strong></span>
+              </div>
+            </div>
+          )}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 border border-blue-500/25 rounded-full text-blue-400 text-[10px] font-black uppercase tracking-widest mb-3">

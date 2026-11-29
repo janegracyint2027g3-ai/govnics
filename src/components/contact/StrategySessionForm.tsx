@@ -195,7 +195,6 @@ export const StrategySessionForm = () => {
 
     const ref = generateBookingRef();
     const timestamp = new Date().toISOString();
-    const webhookUrl = import.meta.env.VITE_TELEMETRY_WEBHOOK_URL;
 
     // Generate dedicated Google Meet room link for video sessions
     const generatedMeetCode = "gov-" + Math.random().toString(36).substring(2, 6) + "-" + Math.random().toString(36).substring(2, 5);
@@ -226,14 +225,11 @@ export const StrategySessionForm = () => {
     };
 
     try {
-      if (webhookUrl) {
-        await fetch(webhookUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-      }
+      await fetch("/api/supabase/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
       setBookingRef(ref);
       setVideoCallUrl(videoCallLink);

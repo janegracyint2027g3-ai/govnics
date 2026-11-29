@@ -79,6 +79,10 @@ import { handleDashboardStats } from './_handlers/compliance/dashboard-stats-man
 import { handleRemediationManager } from './_handlers/compliance/remediation-manager.js';
 import { handleAuditTrailManager } from './_handlers/compliance/audit-trail-manager.js';
 import { handleEvidenceRepoManager } from './_handlers/compliance/evidence-repo-manager.js';
+import handleSupabaseSubmit from './_handlers/supabase/submit.js';
+import handleSupabaseAnalytics from './_handlers/supabase/analytics.js';
+import handleSupabaseReports from './_handlers/supabase/reports.js';
+import { checkSupabaseHealth } from './_lib/supabase.js';
 
 const exactRoutes = {
   '/api/auth/login': authLogin,
@@ -187,7 +191,13 @@ const exactRoutes = {
   '/api/grc/dashboard-stats': handleDashboardStats,
   '/api/grc/remediation': handleRemediationManager,
   '/api/grc/audit-trail': handleAuditTrailManager,
-  '/api/grc/evidence-repo': handleEvidenceRepoManager
+  '/api/grc/evidence-repo': handleEvidenceRepoManager,
+
+  '/api/supabase/submit': handleSupabaseSubmit,
+  '/api/supabase/track': handleSupabaseAnalytics,
+  '/api/supabase/analytics': handleSupabaseAnalytics,
+  '/api/supabase/reports': handleSupabaseReports,
+  '/api/supabase/health': async (_req, res) => res.json(await checkSupabaseHealth())
 };
 
 export default async function handler(req, res) {

@@ -25,12 +25,52 @@ export async function verifyPassword(plaintext, hash) {
   return bcrypt.compare(plaintext, hash);
 }
 
-// ─── Google Sheets Webhook Synchronizer for Session & Token Management ───────
+// ─── Session Synchronizer (Supabase Primary + Optional Sheets Backup) ─────────
+import { getSupabaseAdmin } from "./supabase.js";
+
 export async function syncSessionToGoogleSheet(sessionData) {
+  // 1. Primary: Persist session in Supabase PostgreSQL
+  try {
+    const supabase = getSupabaseAdmin();
+    if (supabase && sessionData) {
+      await supabase.from("user_sessions").upsert(
+        {
+          source_system: "supabase",
+          source_worksheet: "User_Sessions",
+          source_record_id: sessionData.sessionId,
+          session_id: sessionData.sessionId,
+          user_id: sessionData.preferredUserId || sessionData.userId,
+          email: sessionData.email || "",
+          full_name: sessionData.fullName || "",
+          company: sessionData.companyName || "",
+          auth_provider: sessionData.authProvider || "Direct Password Auth (JWT 30m)",
+          token_type: sessionData.tokenType || "Bearer JWT",
+          masked_token: sessionData.maskedToken || "N/A",
+          status: sessionData.status || "Active",
+          ip_address: sessionData.ip || "Direct Web Client",
+          user_agent: sessionData.userAgent || "Web Client",
+          last_active: sessionData.lastActive || sessionData.createdAt || new Date().toISOString(),
+          expires_at: sessionData.expiresAt || null,
+          revoked_at: sessionData.revokedAt || null,
+          revoked_reason: sessionData.revokedReason || null,
+          source_timestamp: sessionData.createdAt || new Date().toISOString(),
+          raw_payload: sessionData,
+        },
+        { onConflict: "source_system,source_worksheet,source_record_id" }
+      );
+    }
+  } catch (err) {
+    console.warn(`[auth] Supabase user_sessions sync warning:`, err.message);
+  }
+
+  // 2. Optional legacy Google Sheets backup if explicitly enabled
+  if (process.env.ENABLE_SHEETS_BACKUP_WRITE !== "true") {
+    return { success: true, destination: "supabase" };
+  }
+
   const googleSheetsUrl =
     process.env.GOOGLE_SHEETS_URL ||
-    process.env.VITE_TELEMETRY_WEBHOOK_URL ||
-    "https://script.google.com/macros/s/AKfycbwr2WjTDd7hft1gK_3GAHgfBjNOjSgtoOoR093PHHmJ6Egua7P6e79WA2_qLynuC0m3Qg/exec";
+    process.env.VITE_TELEMETRY_WEBHOOK_URL;
 
   if (!googleSheetsUrl || !sessionData) return { success: false, error: "No URL or sessionData" };
 

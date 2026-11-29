@@ -101,33 +101,28 @@ export const LeadCaptureForm = () => {
       phone: formData.phone,
     });
 
-    const webhookUrl = import.meta.env.VITE_TELEMETRY_WEBHOOK_URL;
-    if (webhookUrl) {
-      try {
-        await fetch(webhookUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            sheetName: "Inbound_Leads",
-            table: "Inbound_Leads",
-            "Full Name": formData.name,
-            "Email": formData.email,
-            "Phone": formData.phone,
-            "Company": formData.companyName,
-            "Industry": formData.industry,
-            "Company Size": formData.companySize,
-            "Requirement": formData.complianceChallenge || "Free Compliance Assessment Request",
-            "Preferred Date": formData.preferredDate || "Earliest Available",
-            "Advisory Scope": "Free Compliance Assessment",
-            "Source Page": window.location.pathname,
-            "Lead Source": "Website Assessment Form",
-            Timestamp: new Date().toISOString(),
-          }),
-        });
-      } catch (err) {
-        console.error("Lead submission error:", err);
-      }
+    try {
+      await fetch("/api/supabase/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          table: "Inbound_Leads",
+          "Full Name": formData.name,
+          "Email": formData.email,
+          "Phone": formData.phone,
+          "Company": formData.companyName,
+          "Industry": formData.industry,
+          "Company Size": formData.companySize,
+          "Requirement": formData.complianceChallenge || "Free Compliance Assessment Request",
+          "Preferred Date": formData.preferredDate || "Earliest Available",
+          "Advisory Scope": "Free Compliance Assessment",
+          "Source Page": window.location.pathname,
+          "Lead Source": "Website Assessment Form",
+          Timestamp: new Date().toISOString(),
+        }),
+      });
+    } catch (err) {
+      console.error("Lead submission error:", err);
     }
 
     setSubmitting(false);
