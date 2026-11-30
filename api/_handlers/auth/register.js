@@ -264,44 +264,38 @@ export default async function handler(req, res) {
       `govenics_session=${sessionId}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${JWT_EXPIRY_SECONDS}${secureFlag}`,
     ]);
 
-    // ─── Forward to Google Sheets Webhook (Background Async) ─────────────
-    const googleSheetsUrl =
-      process.env.GOOGLE_SHEETS_URL ||
-      process.env.VITE_TELEMETRY_WEBHOOK_URL ||
-      "https://script.google.com/macros/s/AKfycbwr2WjTDd7hft1gK_3GAHgfBjNOjSgtoOoR093PHHmJ6Egua7P6e79WA2_qLynuC0m3Qg/exec";
-
-    if (googleSheetsUrl) {
-      fetch(googleSheetsUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sheetName: "Registered_Users",
-          table: "Registered_Users",
-          "Timestamp": now,
-          "Full Name": userRecord.fullName,
-          "Business Email": normalizedEmail,
-          "Mobile Number": userRecord.mobileNumber,
-          "User ID": `@${normalizedUserId}`,
-          "Company Name": companyRecord.companyName,
-          "Official Website": companyRecord.officialWebsite || "—",
-          "Country": companyRecord.country,
-          "State / Region": companyRecord.state || "—",
-          "City": companyRecord.city || "—",
-          "Industry Sector": companyRecord.industrySector,
-          "Sub-Industry": companyRecord.subIndustry || "—",
-          "Company Size": companyRecord.companySize,
-          "Registration Type": companyRecord.businessRegistrationType || "—",
-          "Business Operations": (companyRecord.businessOperations || []).join(", "),
-          "Registration Status": "Success",
-          "Token Expiry": "30 Minutes (1800s)",
-          "Expires At": expiresAt,
-          "IP Address": ip,
-          "User Agent": req.headers["user-agent"] || "Web Client",
-        }),
-      }).catch((err) => {
-        console.warn("[register] Google Sheets webhook error (non-fatal):", err?.message);
+    // ─── Dual-Write Registration (Supabase Primary + Google Sheets Sync) ──
+    import("../../_lib/dualStorageService.js")
+      .then(({ writeDualRecord }) =>
+        writeDualRecord({
+          target: "Registered_Users",
+          supabaseRow: {
+            user_id: `@${normalizedUserId}`,
+            full_name: userRecord.fullName,
+            business_email: normalizedEmail,
+            mobile_number: userRecord.mobileNumber,
+            company_name: companyRecord.companyName,
+            official_website: companyRecord.officialWebsite || "—",
+            country: companyRecord.country,
+            state_region: companyRecord.state || "—",
+            city: companyRecord.city || "—",
+            industry_sector: companyRecord.industrySector,
+            sub_industry: companyRecord.subIndustry || "—",
+            company_size: companyRecord.companySize,
+            registration_type: companyRecord.businessRegistrationType || "—",
+            business_operations: (companyRecord.businessOperations || []).join(", "),
+            terms_accepted: true,
+            registration_status: "Active",
+            ip_address: ip,
+            user_agent: req.headers["user-agent"] || "Web Client",
+            source_timestamp: now,
+          },
+          rawBody: { userId: normalizedUserId, email: normalizedEmail, companyName: companyRecord.companyName },
+        })
+      )
+      .catch((err) => {
+        console.warn("[register] Dual storage sync warning (non-fatal):", err?.message);
       });
-    }
 
     // ─── Return Safe Response ─────────────────────────────────────────────
     return successResponse(res, {

@@ -225,11 +225,15 @@ export const StrategySessionForm = () => {
     };
 
     try {
-      await fetch("/api/supabase/submit", {
+      const response = await fetch("/api/supabase/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData?.error || `HTTP ${response.status}`);
+      }
 
       setBookingRef(ref);
       setVideoCallUrl(videoCallLink);

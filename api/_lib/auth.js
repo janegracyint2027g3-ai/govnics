@@ -25,90 +25,39 @@ export async function verifyPassword(plaintext, hash) {
   return bcrypt.compare(plaintext, hash);
 }
 
-// ─── Session Synchronizer (Supabase Primary + Optional Sheets Backup) ─────────
-import { getSupabaseAdmin } from "./supabase.js";
+// ─── Session Synchronizer (Dual-Write: Supabase Primary + Google Sheets Sync) ─────────
+import { writeDualRecord } from "./dualStorageService.js";
 
 export async function syncSessionToGoogleSheet(sessionData) {
-  // 1. Primary: Persist session in Supabase PostgreSQL
+  if (!sessionData) return { success: false, error: "No sessionData" };
   try {
-    const supabase = getSupabaseAdmin();
-    if (supabase && sessionData) {
-      await supabase.from("user_sessions").upsert(
-        {
-          source_system: "supabase",
-          source_worksheet: "User_Sessions",
-          source_record_id: sessionData.sessionId,
-          session_id: sessionData.sessionId,
-          user_id: sessionData.preferredUserId || sessionData.userId,
-          email: sessionData.email || "",
-          full_name: sessionData.fullName || "",
-          company: sessionData.companyName || "",
-          auth_provider: sessionData.authProvider || "Direct Password Auth (JWT 30m)",
-          token_type: sessionData.tokenType || "Bearer JWT",
-          masked_token: sessionData.maskedToken || "N/A",
-          status: sessionData.status || "Active",
-          ip_address: sessionData.ip || "Direct Web Client",
-          user_agent: sessionData.userAgent || "Web Client",
-          last_active: sessionData.lastActive || sessionData.createdAt || new Date().toISOString(),
-          expires_at: sessionData.expiresAt || null,
-          revoked_at: sessionData.revokedAt || null,
-          revoked_reason: sessionData.revokedReason || null,
-          source_timestamp: sessionData.createdAt || new Date().toISOString(),
-          raw_payload: sessionData,
-        },
-        { onConflict: "source_system,source_worksheet,source_record_id" }
-      );
-    }
-  } catch (err) {
-    console.warn(`[auth] Supabase user_sessions sync warning:`, err.message);
-  }
-
-  // 2. Optional legacy Google Sheets backup if explicitly enabled
-  if (process.env.ENABLE_SHEETS_BACKUP_WRITE !== "true") {
-    return { success: true, destination: "supabase" };
-  }
-
-  const googleSheetsUrl =
-    process.env.GOOGLE_SHEETS_URL ||
-    process.env.VITE_TELEMETRY_WEBHOOK_URL;
-
-  if (!googleSheetsUrl || !sessionData) return { success: false, error: "No URL or sessionData" };
-
-  const payload = {
-    sheetName: "User_Sessions",
-    table: "User_Sessions",
-    "Session ID": sessionData.sessionId,
-    "User ID": `@${sessionData.preferredUserId || sessionData.userId}`,
-    "Email": sessionData.email || "",
-    "Full Name": sessionData.fullName || "",
-    "Company": sessionData.companyName || "",
-    "Auth Provider": sessionData.authProvider || "Direct Password Auth (JWT 30m)",
-    "Token Type": sessionData.tokenType || "Bearer JWT",
-    "Masked Token": sessionData.maskedToken || "N/A",
-    "Created At": sessionData.createdAt || new Date().toISOString(),
-    "Expires At": sessionData.expiresAt || "",
-    "Status": sessionData.status || "Active",
-    "IP Address": sessionData.ip || "Direct Web Client",
-    "User Agent": sessionData.userAgent || "Web Client",
-    "Last Active": sessionData.lastActive || sessionData.createdAt,
-    "Revoked At": sessionData.revokedAt || "",
-    "Revoked Reason": sessionData.revokedReason || "",
-    "Sync Timestamp": new Date().toISOString(),
-  };
-
-  try {
-    const res = await fetch(googleSheetsUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+    const res = await writeDualRecord({
+      target: "User_Sessions",
+      supabaseRow: {
+        source_record_id: sessionData.sessionId,
+        session_id: sessionData.sessionId,
+        user_id: sessionData.preferredUserId || sessionData.userId,
+        email: sessionData.email || "",
+        full_name: sessionData.fullName || "",
+        company: sessionData.companyName || "",
+        auth_provider: sessionData.authProvider || "Direct Password Auth (JWT 30m)",
+        token_type: sessionData.tokenType || "Bearer JWT",
+        masked_token: sessionData.maskedToken || "N/A",
+        status: sessionData.status || "Active",
+        ip_address: sessionData.ip || "Direct Web Client",
+        user_agent: sessionData.userAgent || "Web Client",
+        last_active: sessionData.lastActive || sessionData.createdAt || new Date().toISOString(),
+        expires_at: sessionData.expiresAt || null,
+        revoked_at: sessionData.revokedAt || null,
+        revoked_reason: sessionData.revokedReason || null,
+        source_timestamp: sessionData.createdAt || new Date().toISOString(),
+        raw_payload: sessionData,
+      },
+      rawBody: sessionData,
     });
-    if (!res.ok) {
-      throw new Error(`Google Apps Script HTTP ${res.status}`);
-    }
-    const data = await res.json().catch(() => ({}));
-    return { success: true, data };
+    return { success: res.success, syncStatus: res.syncStatus, id: res.id };
   } catch (err) {
-    console.warn(`[auth] Google Sheets User_Sessions sync warning for ${sessionData.sessionId}:`, err.message);
+    console.warn(`[auth] Dual user_sessions sync warning:`, err.message);
     return { success: false, error: err.message };
   }
 }

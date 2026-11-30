@@ -132,39 +132,32 @@ export default async function handler(req, res) {
       `govenics_session=${sessionId}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${JWT_EXPIRY_SECONDS}${secureFlag}`,
     ]);
 
-    // ─── Forward Login Event to Google Sheets Telemetry Webhook ────────
-    const googleSheetsUrl =
-      process.env.GOOGLE_SHEETS_URL ||
-      process.env.VITE_TELEMETRY_WEBHOOK_URL ||
-      "https://script.google.com/macros/s/AKfycbwr2WjTDd7hft1gK_3GAHgfBjNOjSgtoOoR093PHHmJ6Egua7P6e79WA2_qLynuC0m3Qg/exec";
-
-    if (googleSheetsUrl) {
-      fetch(googleSheetsUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sheetName: "User_Logins",
-          table: "User_Logins",
-          "Timestamp": new Date().toISOString(),
-          "Email": user.email,
-          "Auth Provider": "Direct Password Auth (JWT 30m)",
-          "Login Status": "Success",
-          "Token Type": "Bearer JWT",
-          "Token Expiry": "30 Minutes (1800s)",
-          "Expires At": expiresAt,
-          "IP Location": "Direct Web Client",
-          "IP Address": ip,
-          "User Agent": req.headers["user-agent"] || "Web Client",
-          "Action": "LOGIN",
-          "User ID": `@${user.preferredUserId || user.userId}`,
-          "Full Name": user.fullName,
-          "Company": company?.companyName || "N/A",
-          "Session ID": sessionId,
-        }),
-      }).catch((err) => {
-        console.warn("[login] Google Sheets telemetry error (non-fatal):", err?.message);
+    // ─── Dual-Write Login Event (Supabase Primary + Google Sheets Sync) ────
+    import("../../_lib/dualStorageService.js")
+      .then(({ writeDualRecord }) =>
+        writeDualRecord({
+          target: "User_Logins",
+          supabaseRow: {
+            user_id: `@${user.preferredUserId || user.userId}`,
+            email: user.email,
+            full_name: user.fullName,
+            company: company?.companyName || "N/A",
+            auth_provider: "Direct Password Auth (JWT 30m)",
+            login_status: "Success",
+            action: "LOGIN",
+            session_id: sessionId,
+            token_type: "Bearer JWT",
+            ip_location: "Direct Web Client",
+            ip_address: ip,
+            user_agent: req.headers["user-agent"] || "Web Client",
+            source_timestamp: new Date().toISOString(),
+          },
+          rawBody: { email: user.email, action: "LOGIN", sessionId },
+        })
+      )
+      .catch((err) => {
+        console.warn("[login] Dual storage telemetry error (non-fatal):", err?.message);
       });
-    }
 
     // ─── Return Safe User Data & Bearer JWT Token ──────────────────────────
     return successResponse(res, {

@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-11-29T11:35:03.905649+00:00",
+  "supabase_url_prefix": "https://zwlkdgtkyvqelgeurvnj.supabase.co",
+  "table_access": {
+    "leads": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "consultation_requests": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "strategy_sessions": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "course_enquiries": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "career_applications": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "partner_applications": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "chatbot_leads": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "registrations": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "user_logins": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "user_sessions": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "app_tokens": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "estimator_calculations": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "exit_intent_feedback": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "traffic_analytics": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "behavioral_metrics": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "daily_reports": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "weekly_reports": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "monthly_reports": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "database_summary": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "automation_logs": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    },
+    "migration_logs": {
+      "http_status": 200,
+      "accessible": true,
+      "error": null
+    }
+  },
+  "on_conflict_test": {
+    "success": true,
+    "http_status": 201,
+    "test_record_id": "CONSTRAINT-TEST-1b8cb951",
+    "inserted_uuid": "c50ce1df-ce97-4cf5-aad6-8c80087c177e",
+    "error": null
+  },
+  "plain_insert_test": {
+    "success": true,
+    "http_status": 201,
+    "test_record_id": "PLAIN-INSERT-8ab11008",
+    "inserted_uuid": "392cc8aa-b35d-4adb-80a1-11f538b91992",
+    "error": null
+  },
+  "record_verification": {
+    "verified": true,
+    "record": {
+      "id": "392cc8aa-b35d-4adb-80a1-11f538b91992",
+      "source_record_id": "PLAIN-INSERT-8ab11008",
+      "full_name": "PLAIN INSERT TEST — safe to delete"
+    }
+  },
+  "traffic_analytics_test": {
+    "success": true,
+    "http_status": 201,
+    "test_record_id": "TRAFFIC-TEST-3128b5e0",
+    "inserted_uuid": "a27ac851-d2a9-4213-a7c9-48f12f2c70a6",
+    "error": null
+  }
+}

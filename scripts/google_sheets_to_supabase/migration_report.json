@@ -1,7 +1,7 @@
 {
-  "batch_id": "batch-66ceff30978a",
-  "mode": "dry_run",
-  "generated_at": "2026-11-29T11:06:22.982185+00:00",
+  "batch_id": "batch-6fb33c91cb09",
+  "mode": "execute",
+  "generated_at": "2026-11-29T11:25:38.423490+00:00",
   "totals": {
     "worksheets": 27,
     "source_rows": 1417,
@@ -17,7 +17,9 @@
       "migrated_count": 1,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 1,
+      "reconciled": true
     },
     {
       "worksheet_name": "User_Sessions",
@@ -26,7 +28,9 @@
       "migrated_count": 5,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 5,
+      "reconciled": true
     },
     {
       "worksheet_name": "User Sessions",
@@ -35,7 +39,9 @@
       "migrated_count": 1,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 1,
+      "reconciled": true
     },
     {
       "worksheet_name": "App Tokens",
@@ -44,7 +50,9 @@
       "migrated_count": 6,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 6,
+      "reconciled": true
     },
     {
       "worksheet_name": "Analytics_Email_Log",
@@ -53,7 +61,9 @@
       "migrated_count": 34,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 34,
+      "reconciled": true
     },
     {
       "worksheet_name": "Inbound_Leads",
@@ -62,7 +72,9 @@
       "migrated_count": 6,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 6,
+      "reconciled": true
     },
     {
       "worksheet_name": "Course_Enquiries",
@@ -71,7 +83,9 @@
       "migrated_count": 0,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 0,
+      "reconciled": true
     },
     {
       "worksheet_name": "Strategy_Session_Bookings",
@@ -80,7 +94,9 @@
       "migrated_count": 7,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 7,
+      "reconciled": true
     },
     {
       "worksheet_name": "Consultation_Requests",
@@ -89,7 +105,9 @@
       "migrated_count": 2,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 2,
+      "reconciled": true
     },
     {
       "worksheet_name": "Partner_Applications",
@@ -98,7 +116,9 @@
       "migrated_count": 0,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 0,
+      "reconciled": true
     },
     {
       "worksheet_name": "Career_Applications",
@@ -107,7 +127,9 @@
       "migrated_count": 0,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 0,
+      "reconciled": true
     },
     {
       "worksheet_name": "Google_Ad_Leads",
@@ -116,7 +138,9 @@
       "migrated_count": 0,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 0,
+      "reconciled": true
     },
     {
       "worksheet_name": "Behavior_Metrics",
@@ -125,7 +149,9 @@
       "migrated_count": 2,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 2,
+      "reconciled": true
     },
     {
       "worksheet_name": "Registered_Users",
@@ -134,7 +160,9 @@
       "migrated_count": 9,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 9,
+      "reconciled": true
     },
     {
       "worksheet_name": "User_Logins",
@@ -143,7 +171,9 @@
       "migrated_count": 24,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 24,
+      "reconciled": true
     },
     {
       "worksheet_name": "Estimator_Calculations",
@@ -152,7 +182,9 @@
       "migrated_count": 0,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 0,
+      "reconciled": true
     },
     {
       "worksheet_name": "Chatbot_Leads",
@@ -161,7 +193,9 @@
       "migrated_count": 7,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 7,
+      "reconciled": true
     },
     {
       "worksheet_name": "Exit_Intent_Feedback",
@@ -170,7 +204,9 @@
       "migrated_count": 0,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 0,
+      "reconciled": true
     },
     {
       "worksheet_name": "User_Behavior",
@@ -179,7 +215,9 @@
       "migrated_count": 5,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 5,
+      "reconciled": true
     },
     {
       "worksheet_name": "Engagement_Metrics",
@@ -188,7 +226,9 @@
       "migrated_count": 0,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 0,
+      "reconciled": true
     },
     {
       "worksheet_name": "Weekly_Reports",
@@ -197,7 +237,9 @@
       "migrated_count": 2,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 2,
+      "reconciled": true
     },
     {
       "worksheet_name": "Monthly_Reports",
@@ -206,7 +248,9 @@
       "migrated_count": 2,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 2,
+      "reconciled": true
     },
     {
       "worksheet_name": "Database_Summary",
@@ -215,7 +259,9 @@
       "migrated_count": 16,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 16,
+      "reconciled": true
     },
     {
       "worksheet_name": "Daily_Reports",
@@ -224,7 +270,9 @@
       "migrated_count": 4,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 4,
+      "reconciled": true
     },
     {
       "worksheet_name": "Traffic_Analytics",
@@ -233,7 +281,9 @@
       "migrated_count": 1284,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 1284,
+      "reconciled": true
     },
     {
       "worksheet_name": "youtube_lead",
@@ -242,7 +292,9 @@
       "migrated_count": 0,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 0,
+      "reconciled": true
     },
     {
       "worksheet_name": "linkedin_lead",
@@ -251,7 +303,9 @@
       "migrated_count": 0,
       "skipped_count": 0,
       "duplicate_candidates": 0,
-      "failed_count": 0
+      "failed_count": 0,
+      "supabase_destination_count": 0,
+      "reconciled": true
     }
   ],
   "failures": []

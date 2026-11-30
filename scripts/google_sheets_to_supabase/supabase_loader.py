@@ -11,27 +11,28 @@ from typing import Any, Dict, List, Optional, Tuple
 
 ERRORS_FILE = Path(__file__).resolve().parent / "migration_errors.json"
 
-# Tables that must be accessible for a healthy migration
+# Tables that must be accessible for a healthy migration (matching 001_initial_grc_schema.sql)
 KNOWN_TABLES = [
     "leads",
+    "consultation_requests",
     "strategy_sessions",
+    "course_enquiries",
+    "career_applications",
+    "partner_applications",
+    "chatbot_leads",
     "registrations",
-    "traffic_analytics",
-    "engagement_metrics",
-    "page_views",
-    "visitor_sessions",
+    "user_logins",
     "user_sessions",
-    "admin_users",
-    "companies",
-    "compliance_assessments",
-    "compliance_requirements",
-    "gap_analyses",
-    "risk_items",
-    "audit_logs",
-    "notifications",
-    "reports",
-    "documents",
-    "action_plans",
+    "app_tokens",
+    "estimator_calculations",
+    "exit_intent_feedback",
+    "traffic_analytics",
+    "behavioral_metrics",
+    "daily_reports",
+    "weekly_reports",
+    "monthly_reports",
+    "database_summary",
+    "automation_logs",
     "migration_logs",
 ]
 
@@ -101,14 +102,13 @@ class SupabaseLoader:
         import uuid as _uuid
         diag_id = f"DIAG-{_uuid.uuid4().hex[:8]}"
         payload = [{
-            "source_system": "diagnostic_test",
+            "batch_id": diag_id,
+            "mode": "diagnose",
             "source_spreadsheet": "diagnostic",
             "source_worksheet": "diagnostic",
-            "source_record_id": diag_id,
-            "migration_batch_id": diag_id,
+            "destination_table": "migration_logs",
             "status": "diagnostic",
-            "notes": "Safe diagnostic insertion — can be deleted.",
-            "raw_payload": json.dumps({"diagnostic": True}),
+            "details": {"diagnostic": True, "notes": "Safe diagnostic insertion — can be deleted."},
         }]
         endpoint = f"{self.base_url}/rest/v1/migration_logs"
         body = json.dumps(payload).encode("utf-8")

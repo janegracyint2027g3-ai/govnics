@@ -2,6 +2,7 @@
 // Automated Daily / Weekly / Monthly reporting engine backed by Supabase PostgreSQL.
 
 import { getSupabaseAdmin } from "../../_lib/supabase.js";
+import { writeDualRecord } from "../../_lib/dualStorageService.js";
 
 export default async function handleSupabaseReports(req, res) {
   const supabase = getSupabaseAdmin();
@@ -56,6 +57,57 @@ export default async function handleSupabaseReports(req, res) {
     const totalSubmissions =
       strategySessions + inboundLeads + courseEnquiries + auditConsultations + partnerApps + careerApps + estimators + registrations;
 
+    let syncResult = null;
+    if (req.method === "POST") {
+      const targetWorksheet =
+        period === "monthly" ? "Monthly_Reports" : period === "weekly" ? "Weekly_Reports" : "Daily_Reports";
+      const reportRow =
+        period === "monthly"
+          ? {
+              month_label: now.toISOString().slice(0, 7),
+              strategy_sessions: strategySessions,
+              inbound_leads: inboundLeads,
+              course_enquiries: courseEnquiries,
+              audit_consultations: auditConsultations,
+              partner_apps: partnerApps,
+              career_apps: careerApps,
+              estimators,
+              registrations,
+              total_form_submissions: totalSubmissions,
+            }
+          : period === "weekly"
+          ? {
+              week_period: `${since.slice(0, 10)} to ${now.toISOString().slice(0, 10)}`,
+              strategy_sessions: strategySessions,
+              inbound_leads: inboundLeads,
+              course_enquiries: courseEnquiries,
+              audit_consultations: auditConsultations,
+              partner_apps: partnerApps,
+              career_apps: careerApps,
+              estimators,
+              registrations,
+              total_form_submissions: totalSubmissions,
+            }
+          : {
+              report_date: now.toISOString().slice(0, 10),
+              strategy_sessions: strategySessions,
+              inbound_leads: inboundLeads,
+              course_enquiries: courseEnquiries,
+              audit_consultations: auditConsultations,
+              partner_apps: partnerApps,
+              career_apps: careerApps,
+              estimators,
+              registrations,
+              total_actions: totalSubmissions,
+            };
+
+      syncResult = await writeDualRecord({
+        target: targetWorksheet,
+        supabaseRow: reportRow,
+        rawBody: { period, ...reportRow },
+      });
+    }
+
     const report = {
       period,
       since,
@@ -86,6 +138,7 @@ export default async function handleSupabaseReports(req, res) {
     return res.json({
       success: true,
       report,
+      ...(syncResult ? { dualSync: syncResult } : {}),
       history: {
         daily: dailyHistory || [],
         weekly: weeklyHistory || [],

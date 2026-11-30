@@ -82,6 +82,7 @@ import { handleEvidenceRepoManager } from './_handlers/compliance/evidence-repo-
 import handleSupabaseSubmit from './_handlers/supabase/submit.js';
 import handleSupabaseAnalytics from './_handlers/supabase/analytics.js';
 import handleSupabaseReports from './_handlers/supabase/reports.js';
+import handleSupabaseSyncStatus from './_handlers/supabase/sync-status.js';
 import { checkSupabaseHealth } from './_lib/supabase.js';
 
 const exactRoutes = {
@@ -197,6 +198,7 @@ const exactRoutes = {
   '/api/supabase/track': handleSupabaseAnalytics,
   '/api/supabase/analytics': handleSupabaseAnalytics,
   '/api/supabase/reports': handleSupabaseReports,
+  '/api/supabase/sync-status': handleSupabaseSyncStatus,
   '/api/supabase/health': async (_req, res) => res.json(await checkSupabaseHealth())
 };
 

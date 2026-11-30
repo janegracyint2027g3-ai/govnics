@@ -19,6 +19,7 @@ export const GrcContact = () => {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const times = ["09:30 AM IST", "11:00 AM IST", "02:30 PM IST", "04:00 PM IST"];
 
@@ -35,6 +36,7 @@ export const GrcContact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setSubmitError(null);
     
     const functionalAreasStr = formData.functionalAreas.join(", ");
 
@@ -54,7 +56,7 @@ export const GrcContact = () => {
     });
 
     try {
-      await fetch("/api/supabase/submit", {
+      const response = await fetch("/api/supabase/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -75,24 +77,34 @@ export const GrcContact = () => {
           Timestamp: new Date().toISOString(),
         }),
       });
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData?.error || `Submission failed (HTTP ${response.status})`);
+      }
+
+      setSuccess(true);
+      setFormData({
+        name: "",
+        org: "",
+        industry: "",
+        companySize: "Under 500",
+        offering: "GRC",
+        functionalAreas: ["GRC"],
+        requirement: "",
+        phone: "",
+        email: ""
+      });
+      setSelectedTime(null);
     } catch (err) {
       console.error("Consultation request submission error:", err);
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Unable to submit consultation request. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitting(false);
-    setSuccess(true);
-    setFormData({
-      name: "",
-      org: "",
-      industry: "",
-      companySize: "Under 500",
-      offering: "GRC",
-      functionalAreas: ["GRC"],
-      requirement: "",
-      phone: "",
-      email: ""
-    });
-    setSelectedTime(null);
   };
 
   return (
@@ -363,6 +375,12 @@ export const GrcContact = () => {
                 >
                   {submitting ? "Initiating secure connection..." : "Request Tactical Consultation"}
                 </button>
+
+                {submitError && (
+                  <p className="text-xs text-center text-rose-600 font-semibold bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5">
+                    {submitError}
+                  </p>
+                )}
 
                 <p className="text-[10px] text-center text-slate-500 font-bold uppercase tracking-widest flex items-center justify-center gap-1.5 mt-4">
                   <ShieldCheck className="w-4 h-4 text-emerald-500" /> End-to-end encrypted • DPDP Act Compliant

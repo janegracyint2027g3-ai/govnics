@@ -2,7 +2,7 @@
 // Unified, validated server-side ingestion endpoint for all GOVENICS public forms & telemetry.
 // Replaces direct browser-to-Google-Sheets no-cors writes with validated Supabase PostgreSQL writes.
 
-import { getSupabaseAdmin } from "../../_lib/supabase.js";
+import { writeDualRecord } from "../../_lib/dualStorageService.js";
 import { redis } from "../../_lib/redis.js";
 
 function sanitizeStr(val, maxLen = 2000) {
@@ -248,19 +248,33 @@ export default async function handleSupabaseSubmit(req, res) {
   }
 
   const formType = body.table || body.sheetName || body.formType || "Inbound_Leads";
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    return res.status(503).json({ success: false, error: "Supabase database is not configured" });
-  }
 
   try {
     const { table, row } = mapFormPayload(formType, body, ip);
-    const { data, error } = await supabase.from(table).insert(row).select("id, created_at").single();
-    if (error) {
-      console.error(`[supabase/submit] Insert into ${table} failed:`, error.message);
-      return res.status(500).json({ success: false, error: error.message });
+    const result = await writeDualRecord({
+      target: formType,
+      supabaseRow: row,
+      rawBody: body,
+      operation: "insert",
+      recordId: body.recordId || body.id || null,
+    });
+
+    if (!result.success) {
+      return res.status(result.statusCode || 500).json({
+        success: false,
+        error: result.error || `Failed to store record in ${table}`,
+      });
     }
-    return res.status(201).json({ success: true, table, id: data.id, createdAt: data.created_at });
+
+    return res.status(201).json({
+      success: true,
+      table: result.table,
+      worksheet: result.worksheet,
+      id: result.id,
+      createdAt: result.createdAt,
+      syncStatus: result.syncStatus,
+      ...(result.syncWarning ? { syncWarning: result.syncWarning } : {}),
+    });
   } catch (err) {
     console.error("[supabase/submit] Error:", err);
     return res.status(500).json({ success: false, error: err.message });

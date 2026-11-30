@@ -3,6 +3,7 @@
 // paginated dashboard analytics retrieval (GET /api/supabase/analytics).
 
 import { getSupabaseAdmin } from "../../_lib/supabase.js";
+import { writeDualRecord } from "../../_lib/dualStorageService.js";
 
 function sanitize(val, max = 500) {
   if (val === null || val === undefined) return null;
@@ -47,9 +48,21 @@ export default async function handleSupabaseAnalytics(req, res) {
           variant: sanitize(body.variant || body["Variant"], 80) || "Default",
           raw_payload: body,
         };
-        const { error } = await supabase.from("traffic_analytics").insert(row);
-        if (error) return res.status(500).json({ success: false, error: error.message });
-        return res.status(201).json({ success: true, table: "traffic_analytics" });
+        const result = await writeDualRecord({
+          target: "Traffic_Analytics",
+          supabaseRow: row,
+          rawBody: body,
+          batchToSheets: true,
+        });
+        if (!result.success) {
+          return res.status(result.statusCode || 500).json({ success: false, error: result.error });
+        }
+        return res.status(201).json({
+          success: true,
+          id: result.id,
+          table: "traffic_analytics",
+          syncStatus: result.syncStatus,
+        });
       }
 
       // Behavioral / Engagement / User_Behaviour
@@ -71,9 +84,21 @@ export default async function handleSupabaseAnalytics(req, res) {
         metadata: typeof body.details === "object" && body.details ? body.details : {},
         raw_payload: body,
       };
-      const { error } = await supabase.from("behavioral_metrics").insert(row);
-      if (error) return res.status(500).json({ success: false, error: error.message });
-      return res.status(201).json({ success: true, table: "behavioral_metrics" });
+      const result = await writeDualRecord({
+        target: target === "User_Behavior" ? "User_Behavior" : "Behavior_Metrics",
+        supabaseRow: row,
+        rawBody: body,
+        batchToSheets: true,
+      });
+      if (!result.success) {
+        return res.status(result.statusCode || 500).json({ success: false, error: result.error });
+      }
+      return res.status(201).json({
+        success: true,
+        id: result.id,
+        table: "behavioral_metrics",
+        syncStatus: result.syncStatus,
+      });
     } catch (err) {
       return res.status(500).json({ success: false, error: err.message });
     }

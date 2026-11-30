@@ -98,9 +98,12 @@ export default function AboutPage() {
     setIsSubmitting(true);
     const payload = { sheetName: "Career_Applications", timestamp: new Date().toISOString(), ...careerFormData, resumeFilename: resumeFile?.name, resumeData: resumeFile?.data, resumeMimeType: resumeFile?.mime };
     try {
-      const webhookUrl = import.meta.env.VITE_TELEMETRY_WEBHOOK_URL;
-      if (!webhookUrl) throw new Error("Webhook URL not found");
-      await fetch(webhookUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const response = await fetch("/api/supabase/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error(`Submit HTTP ${response.status}`);
       setIsSubmitted(true);
     } catch (err) {
       console.error("Submission failed", err);
