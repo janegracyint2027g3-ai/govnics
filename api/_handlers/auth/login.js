@@ -84,13 +84,15 @@ export default async function handler(req, res) {
       }
     }
 
-    // ─── Generate JWT Token (30-Minute Expiry) ───────────────────────────
+    // ─── Generate Session ID & JWT Token (30-Minute Expiry) ──────────────
+    const sessionId = (await import("uuid")).v4();
     const expiresAt = new Date(Date.now() + JWT_EXPIRY_SECONDS * 1000).toISOString();
     const token = signJwt(
       {
         sub: user.userId,
         userId: user.userId,
         preferredUserId: user.preferredUserId || user.userId,
+        sessionId,
         email: user.email,
         fullName: user.fullName,
         companyId: user.companyId || null,
@@ -101,12 +103,13 @@ export default async function handler(req, res) {
       { expiresIn: JWT_EXPIRY_SECONDS }
     );
 
-    // ─── Create Session & Persist in Redis + Google Sheets ────────────────
-    const sessionId = await createSession(
+    // ─── Create Session & Persist in Redis + Supabase ─────────────────────
+    await createSession(
       userId,
       req.headers["user-agent"] || "",
       ip,
       {
+        sessionId,
         token,
         email: user.email,
         fullName: user.fullName,

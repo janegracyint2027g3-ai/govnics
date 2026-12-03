@@ -524,15 +524,22 @@ export async function writeDualRecord({
   }
 
   const { supabaseTable, worksheetName } = resolveTarget(target);
-  const recordId = providedId || supabaseRow.id || crypto.randomUUID();
+  const recordId = providedId || supabaseRow.id || null;
   const now = new Date().toISOString();
+
+  const tablesWithUpdatedAt = new Set([
+    "leads", "consultation_requests", "strategy_sessions", "course_enquiries",
+    "career_applications", "partner_applications", "chatbot_leads", "registrations",
+    "user_sessions", "app_tokens",
+  ]);
 
   const rowToInsert = {
     ...supabaseRow,
-    id: recordId,
+    ...(recordId ? { id: recordId } : {}),
+    ...(tablesWithUpdatedAt.has(supabaseTable) ? { updated_at: supabaseRow.updated_at || now } : {}),
     source_system: "supabase",
     source_worksheet: worksheetName,
-    source_record_id: supabaseRow.source_record_id || recordId,
+    source_record_id: supabaseRow.source_record_id || recordId || crypto.randomUUID(),
     source_timestamp: supabaseRow.source_timestamp || now,
     raw_payload: supabaseRow.raw_payload || rawBody,
   };

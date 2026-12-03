@@ -31,30 +31,67 @@ import { writeDualRecord } from "./dualStorageService.js";
 export async function syncSessionToGoogleSheet(sessionData) {
   if (!sessionData) return { success: false, error: "No sessionData" };
   try {
-    const res = await writeDualRecord({
-      target: "User_Sessions",
-      supabaseRow: {
-        source_record_id: sessionData.sessionId,
-        session_id: sessionData.sessionId,
-        user_id: sessionData.preferredUserId || sessionData.userId,
-        email: sessionData.email || "",
-        full_name: sessionData.fullName || "",
-        company: sessionData.companyName || "",
-        auth_provider: sessionData.authProvider || "Direct Password Auth (JWT 30m)",
-        token_type: sessionData.tokenType || "Bearer JWT",
-        masked_token: sessionData.maskedToken || "N/A",
-        status: sessionData.status || "Active",
-        ip_address: sessionData.ip || "Direct Web Client",
-        user_agent: sessionData.userAgent || "Web Client",
-        last_active: sessionData.lastActive || sessionData.createdAt || new Date().toISOString(),
-        expires_at: sessionData.expiresAt || null,
-        revoked_at: sessionData.revokedAt || null,
-        revoked_reason: sessionData.revokedReason || null,
-        source_timestamp: sessionData.createdAt || new Date().toISOString(),
-        raw_payload: sessionData,
-      },
-      rawBody: sessionData,
-    });
+    const nowIso = new Date().toISOString();
+    const tokenId = `AUTH-TOK-${sessionData.sessionId}`;
+    const isRevoked = sessionData.status === "Revoked";
+
+    const [res] = await Promise.all([
+      writeDualRecord({
+        target: "User_Sessions",
+        supabaseRow: {
+          source_record_id: sessionData.sessionId,
+          session_id: sessionData.sessionId,
+          user_id: sessionData.preferredUserId || sessionData.userId,
+          email: sessionData.email || "",
+          full_name: sessionData.fullName || "",
+          company: sessionData.companyName || "",
+          auth_provider: sessionData.authProvider || "Direct Password Auth (JWT 30m)",
+          token_type: sessionData.tokenType || "Bearer JWT",
+          masked_token: sessionData.maskedToken || "N/A",
+          status: sessionData.status || "Active",
+          ip_address: sessionData.ip || "Direct Web Client",
+          user_agent: sessionData.userAgent || "Web Client",
+          last_active: sessionData.lastActive || sessionData.createdAt || nowIso,
+          expires_at: sessionData.expiresAt || null,
+          revoked_at: sessionData.revokedAt || null,
+          revoked_reason: sessionData.revokedReason || null,
+          source_timestamp: sessionData.createdAt || nowIso,
+          updated_at: nowIso,
+          raw_payload: sessionData,
+        },
+        rawBody: sessionData,
+      }),
+      writeDualRecord({
+        target: "App_Tokens",
+        supabaseRow: {
+          source_record_id: tokenId,
+          token_id: tokenId,
+          application_name: sessionData.authProvider || "Direct Password Auth (JWT 30m)",
+          client_owner: sessionData.email || sessionData.preferredUserId || sessionData.userId,
+          environment: "Production",
+          scopes: "auth:session, grc:access",
+          duration_days: 1,
+          days_remaining: isRevoked ? 0 : 1,
+          expiry_status: isRevoked ? "Revoked" : "Active",
+          masked_key: sessionData.maskedToken || "N/A",
+          expires_at: sessionData.expiresAt || null,
+          last_used: sessionData.lastActive || sessionData.createdAt || nowIso,
+          revoked_at: sessionData.revokedAt || null,
+          revoked_reason: sessionData.revokedReason || null,
+          ip_host: sessionData.ip || "Direct Web Client",
+          source_timestamp: sessionData.createdAt || nowIso,
+          updated_at: nowIso,
+          raw_payload: {
+            tokenId,
+            sessionId: sessionData.sessionId,
+            email: sessionData.email || "",
+            status: sessionData.status || "Active",
+            lastActive: sessionData.lastActive || nowIso,
+          },
+        },
+        rawBody: { tokenId, sessionId: sessionData.sessionId, status: sessionData.status || "Active" },
+      }),
+    ]);
     return { success: res.success, syncStatus: res.syncStatus, id: res.id };
   } catch (err) {
     console.warn(`[auth] Dual user_sessions sync warning:`, err.message);
@@ -68,7 +105,7 @@ export function generateSessionId() {
 }
 
 export async function createSession(userId, userAgent = "", ip = "", metadata = {}) {
-  const sessionId = generateSessionId();
+  const sessionId = metadata.sessionId || generateSessionId();
   const now = new Date().toISOString();
   const expiresAt = new Date(Date.now() + (TTL.SESSION || 1800) * 1000).toISOString();
   const rawToken = metadata.token || "";
