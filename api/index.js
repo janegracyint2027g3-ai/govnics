@@ -47,6 +47,7 @@ import regulatoryLegalReview from './_handlers/regulatory/legal-review.js';
 import regulatoryJobs from './_handlers/regulatory/jobs.js';
 import versioningApi from './_handlers/versioning/index.js';
 import automationApi from './_handlers/automation/index.js';
+import adminApi from './_handlers/admin/index.js';
 
 import integrationsRegistry from './_handlers/integrations/registry.js';
 import integrationsWebhooks from './_handlers/integrations/webhooks.js';
@@ -234,7 +235,9 @@ export default async function handler(req, res) {
 
     // 2. Prefix routes for parameterized endpoints
     if (!selectedHandler) {
-      if (pathname.startsWith('/api/knowledge/documents')) {
+      if (pathname.startsWith('/api/admin')) {
+        selectedHandler = adminApi;
+      } else if (pathname.startsWith('/api/knowledge/documents')) {
         selectedHandler = knowledgeDocuments;
       } else if (pathname.startsWith('/api/krm/documents')) {
         selectedHandler = krmDocuments;
