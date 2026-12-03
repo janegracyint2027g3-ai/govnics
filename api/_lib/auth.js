@@ -185,6 +185,25 @@ export function parseSessionCookie(cookieHeader) {
   return match ? match[1] : null;
 }
 
+export async function touchSessionActivity(sessionId) {
+  if (!sessionId) return;
+  try {
+    const session = await getSession(sessionId);
+    if (!session) return;
+    const nowMs = Date.now();
+    const lastMs = session.lastActive ? new Date(session.lastActive).getTime() : 0;
+    // Throttle Supabase updates to at most once every 60s per session while keeping Redis fresh
+    const nowIso = new Date(nowMs).toISOString();
+    const updated = { ...session, lastActive: nowIso };
+    await redis.setex(KEYS.session(sessionId), TTL.SESSION, JSON.stringify(updated));
+    if (nowMs - lastMs >= 60_000) {
+      syncSessionToGoogleSheet(updated).catch(() => {});
+    }
+  } catch {
+    // non-fatal
+  }
+}
+
 // ─── Authenticated User from Request (JWT Token or Session Cookie) ───────────
 export async function getAuthenticatedUser(req) {
   // 1. Check for JWT Bearer token or JWT cookie
@@ -196,6 +215,9 @@ export async function getAuthenticatedUser(req) {
       const userId = payload.sub || payload.userId;
 
       if (userId) {
+        if (payload.sessionId) {
+          touchSessionActivity(payload.sessionId).catch(() => {});
+        }
         const userRaw = await redis.get(KEYS.user(userId));
         if (userRaw) {
           const user = typeof userRaw === "string" ? JSON.parse(userRaw) : userRaw;

@@ -48,7 +48,7 @@ export default async function handler(req, res) {
     const expiresAt = new Date(now.getTime() + VISITOR_TTL_SECONDS * 1000).toISOString();
     const userAgent = req.headers?.["user-agent"] || "Web Browser";
 
-    // Check existing session in Redis
+    // Check existing session in Redis and update real-time activity in BOTH Redis & Supabase
     if (existingSid) {
       try {
         const cached = await redis.get(`gov:visitor:session:${existingSid}`);
@@ -57,16 +57,69 @@ export default async function handler(req, res) {
           sessionObj.lastActive = nowIso;
           sessionObj.expiresAt = expiresAt;
           sessionObj.lastPath = body.entryPath || sessionObj.lastPath || "/";
+          sessionObj.pageViewsCount = (sessionObj.pageViewsCount || 1) + (req.method === "POST" ? 1 : 0);
+
           await redis.setex(`gov:visitor:session:${existingSid}`, VISITOR_TTL_SECONDS, JSON.stringify(sessionObj));
-          if (req.method === "GET") {
-            return successResponse(res, {
-              active: true,
-              sessionId: sessionObj.sessionId,
-              maskedToken: sessionObj.maskedToken,
-              expiresAt: sessionObj.expiresAt,
-              storage: { redis: true, supabase: true },
-            });
+
+          if (req.method === "POST") {
+            const tokenId = sessionObj.tokenId || `VIS-TOK-${now.getFullYear()}-${existingSid.slice(4, 12).toUpperCase()}`;
+            await Promise.all([
+              writeDualRecord({
+                target: "User_Sessions",
+                supabaseRow: {
+                  source_record_id: existingSid,
+                  session_id: existingSid,
+                  user_id: existingSid,
+                  email: "",
+                  full_name: "Website Visitor",
+                  company: "",
+                  auth_provider: "Website Entry Visitor Session",
+                  token_type: "Visitor Session Token",
+                  masked_token: sessionObj.maskedToken,
+                  status: "Active",
+                  ip_address: ip,
+                  user_agent: userAgent,
+                  last_active: nowIso,
+                  expires_at: expiresAt,
+                  source_timestamp: sessionObj.createdAt || nowIso,
+                  raw_payload: sessionObj,
+                },
+                rawBody: sessionObj,
+              }),
+              writeDualRecord({
+                target: "App_Tokens",
+                supabaseRow: {
+                  source_record_id: tokenId,
+                  token_id: tokenId,
+                  application_name: "Website Entry Visitor Session",
+                  client_owner: existingSid,
+                  environment: "Production",
+                  scopes: "visitor:session, telemetry:write",
+                  duration_days: 1,
+                  days_remaining: 1,
+                  expiry_status: "Active",
+                  masked_key: sessionObj.maskedToken,
+                  expires_at: expiresAt,
+                  last_used: nowIso,
+                  ip_host: ip,
+                  source_timestamp: sessionObj.createdAt || nowIso,
+                  raw_payload: { tokenId, sessionId: existingSid, maskedToken: sessionObj.maskedToken, lastPath: sessionObj.lastPath },
+                },
+                rawBody: { tokenId, sessionId: existingSid, maskedToken: sessionObj.maskedToken },
+              }),
+            ]);
           }
+
+          return successResponse(res, {
+            active: true,
+            updated: req.method === "POST",
+            sessionId: sessionObj.sessionId,
+            tokenId: sessionObj.tokenId,
+            maskedToken: sessionObj.maskedToken,
+            lastActive: sessionObj.lastActive,
+            expiresAt: sessionObj.expiresAt,
+            storage: { redis: true, supabase: true },
+          });
         }
       } catch {
         // proceed to create fresh session if Redis lookup fails
