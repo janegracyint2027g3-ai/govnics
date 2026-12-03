@@ -194,11 +194,23 @@ export default async function handler(req, res) {
 
       const sourceMap = new Map();
       const geoMap = new Map();
+      const pageMap = new Map();
       for (const t of traffic) {
         const src = t.traffic_source || "Direct";
         sourceMap.set(src, (sourceMap.get(src) || 0) + 1);
         const geo = t.ip_location || "Unknown";
         geoMap.set(geo, (geoMap.get(geo) || 0) + 1);
+        const pg = t.page_path || "/";
+        pageMap.set(pg, (pageMap.get(pg) || 0) + 1);
+      }
+
+      const leadStageMap = new Map();
+      const leadSourceMap = new Map();
+      for (const l of leads) {
+        const st = l.status || "New";
+        leadStageMap.set(st, (leadStageMap.get(st) || 0) + 1);
+        const ls = l.lead_source || "Website";
+        leadSourceMap.set(ls, (leadSourceMap.get(ls) || 0) + 1);
       }
 
       return successResponse(res, {
@@ -221,6 +233,9 @@ export default async function handler(req, res) {
         trends: Array.from(dayBuckets.values()).sort((a, b) => a.date.localeCompare(b.date)),
         trafficSources: Array.from(sourceMap.entries()).map(([name, value]) => ({ name, value })),
         geoDistribution: Array.from(geoMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([name, value]) => ({ name, value })),
+        topPages: Array.from(pageMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, value]) => ({ name, value })),
+        leadConversionStages: Array.from(leadStageMap.entries()).map(([name, value]) => ({ name, value })),
+        leadSources: Array.from(leadSourceMap.entries()).map(([name, value]) => ({ name, value })),
         recentActivities: logsRes.data || [],
         notifications: notifsRes.data || [],
       });
