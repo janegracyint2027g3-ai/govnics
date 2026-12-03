@@ -1,0 +1,37 @@
+# GOVENICS GRC — Supabase Project & Edge Functions Configuration
+project_id = "zwlkdgtkyvqelgeurvnj"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[functions.govenics-sheets-sync]
+verify_jwt = false
+
+[functions.govenics-lead-processor]
+verify_jwt = false
+
+[functions.govenics-analytics-processor]
+verify_jwt = false
+
+[functions.govenics-sync-monitor]
+verify_jwt = false
+
+[functions.govenics-daily-automation]
+verify_jwt = false
+
+[functions.govenics-weekly-automation]
+verify_jwt = false
+
+[functions.govenics-monthly-automation]
+verify_jwt = false
+
+[functions.govenics-automation-dispatcher]
+verify_jwt = false

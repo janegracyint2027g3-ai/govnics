@@ -33,7 +33,29 @@ export default function RegulatoryMonitoringPage() {
       const res = await fetch("/api/regulatory/sources", { credentials: "include" });
       const json = await res.json();
       if (json.success && json.sources) {
-        setSources(json.sources);
+        const normalized: RegulatorySource[] = (json.sources as any[]).map((s: any, idx: number) => ({
+          id: s.id || s.sourceId || `src-${idx}`,
+          name: s.name || s.portalTitle || s.authorityName || "Official Regulatory Portal",
+          jurisdiction: s.jurisdiction || (s.stateOrUt ? `${s.jurisdictionLevel || "State"} — ${s.stateOrUt}` : s.jurisdictionLevel || "India"),
+          category: s.category || s.ministryOrDepartment || s.trustRating || "Official Source",
+          lastUpdated: s.lastUpdated || s.lastAuditDate || new Date().toISOString(),
+          status: s.status || s.verificationStatus || "Active",
+          description:
+            s.description ||
+            [
+              s.authorityName,
+              s.trustRating,
+              Array.isArray(s.monitoredOfferings) && s.monitoredOfferings.length
+                ? `Offerings: ${s.monitoredOfferings.join(", ")}`
+                : "",
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          officialUrl: s.officialUrl || "",
+          criticalityLevel: s.criticalityLevel,
+          penaltyInfo: s.penaltyInfo || "",
+        }));
+        setSources(normalized);
       } else {
         // Load from knowledge graph criticality data as fallback
         const kgRes = await fetch("/api/knowledge-graph/criticality", { credentials: "include" });

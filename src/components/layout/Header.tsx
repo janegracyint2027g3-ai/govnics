@@ -625,6 +625,8 @@ export const Header = () => {
                         { to: "/grc/remediation", label: "Remediation & CAPA" },
                         { to: "/grc/evidence", label: "Evidence Repository" },
                         { to: "/grc/regulatory-monitoring", label: "Regulatory Monitoring" },
+                        { to: "/grc/version-intelligence", label: "Version Intelligence" },
+                        { to: "/grc/automation-monitoring", label: "Automation Monitor" },
                         { to: "/grc/department-scorecards", label: "Department Scorecards" },
                         { to: "/grc/company-scorecards", label: "Company Scorecards" },
                         { to: "/grc/reports", label: "Reports & Analytics" },

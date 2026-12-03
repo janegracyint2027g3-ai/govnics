@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from integrations.cms_api_service import CMSAPIService
 from source_registry.registry import get_active_sources
 from config import REPORTS_DIR, GOVENICS_OFFERINGS, GOVENICS_INDUSTRIES
+from versioning.versioning_agent import VersioningAgent
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 log = logging.getLogger("orchestrator")
@@ -26,12 +27,14 @@ class AgentType(str, Enum):
     METADATA_CLASSIFICATION = "Metadata Classification Agent"
     SOURCE_VERIFICATION = "Source Verification Agent"
     DUPLICATE_DETECTION = "Duplicate Detection Agent"
+    VERSIONING = "Regulatory Document Versioning Agent"
     CMS_PUBLISHING = "CMS Publishing Agent"
     MONITORING_SYNC = "Monitoring and Synchronization Agent"
 
 class CompliancePipelineOrchestrator:
     def __init__(self):
         self.cms_service = CMSAPIService()
+        self.versioning_agent = VersioningAgent(cms_service=self.cms_service)
         self.extracted_documents: List[Dict[str, Any]] = []
         self.verification_results: List[Dict[str, Any]] = []
         self.cms_mappings: List[Dict[str, Any]] = []
@@ -293,6 +296,10 @@ class CompliancePipelineOrchestrator:
                 log.warning("Duplicate detected and skipped: %s", doc["document_id"])
         return deduped
 
+    def run_agent_versioning(self, docs: List[Dict[str, Any]]) -> Dict[str, Any]:
+        log.info("[%s] Running version detection, fingerprinting, and comparison...", AgentType.VERSIONING.value)
+        return self.versioning_agent.run_batch(docs, resume=False, auto_approve=False, publish_to_cms=False)
+
     def run_agent_cms_publishing(self, docs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         log.info("[%s] Publishing verified compliance records to WordPress CMS...", AgentType.CMS_PUBLISHING.value)
         mappings = []
@@ -432,6 +439,9 @@ class CompliancePipelineOrchestrator:
 
         # 6. Duplicate Detection
         clean_docs = self.run_agent_duplicate_detection(classified_docs)
+
+        # 6b. Regulatory Document Versioning
+        versioning_summary = self.run_agent_versioning(clean_docs)
 
         # 7. CMS Publishing
         mappings = self.run_agent_cms_publishing(clean_docs)

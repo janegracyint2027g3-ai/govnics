@@ -5,6 +5,7 @@
 
 import crypto from "crypto";
 import { redis } from "../redis.js";
+import { writeDualRecord } from "../dualStorageService.js";
 
 const REDIS_TOKEN_SET_KEY = "gov:tokens:set";
 const REDIS_TOKEN_PREFIX = "gov:token:";
@@ -253,6 +254,37 @@ export async function getAllTokens() {
   return list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
+export async function syncTokenToSupabase(record) {
+  try {
+    await writeDualRecord({
+      target: "App_Tokens",
+      supabaseRow: {
+        source_record_id: record.tokenId,
+        token_id: record.tokenId,
+        application_name: record.name || "External API Integration",
+        client_owner: record.clientOwner || "admin@govenics.com",
+        environment: record.environment || "Production",
+        scopes: Array.isArray(record.scopes) ? record.scopes.join(", ") : String(record.scopes || ""),
+        duration_days: record.durationDays || 30,
+        days_remaining: record.daysRemaining ?? 0,
+        expiry_status: record.status || "Active",
+        masked_key: record.keyPrefix || "",
+        expires_at: record.expiresAt || null,
+        last_used: record.lastUsedAt || null,
+        revoked_at: record.revokedAt || null,
+        revoked_reason: record.revokedReason || null,
+        ip_host: record.ipAddress || "Direct Web Admin",
+        source_timestamp: record.createdAt || new Date().toISOString(),
+        raw_payload: { ...record, keyHash: "[REDACTED]" },
+      },
+      rawBody: { ...record, keyHash: "[REDACTED]" },
+      skipSheets: true,
+    });
+  } catch (err) {
+    console.warn(`[tokenManagement] Supabase sync warning for ${record.tokenId}:`, err.message);
+  }
+}
+
 export async function saveToken(record) {
   // Save to local cache
   LOCAL_TOKEN_CACHE.set(record.tokenId, record);
@@ -266,6 +298,9 @@ export async function saveToken(record) {
   } catch (err) {
     console.warn("[tokenManagement] Redis save error (using local store):", err.message);
   }
+
+  // Persist to Supabase app_tokens table (non-blocking)
+  syncTokenToSupabase(record).catch(() => {});
 
   return record;
 }

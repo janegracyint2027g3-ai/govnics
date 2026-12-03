@@ -7,6 +7,20 @@ export const TelemetryTracker = () => {
 
   useEffect(() => {
     initializeTelemetry();
+    if (typeof window !== "undefined" && !sessionStorage.getItem("govenics_visitor_session_synced")) {
+      sessionStorage.setItem("govenics_visitor_session_synced", "1");
+      fetch("/api/auth/visitor-session", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          entryPath: window.location.pathname,
+          referrer: document.referrer || "Direct",
+        }),
+      }).catch(() => {
+        sessionStorage.removeItem("govenics_visitor_session_synced");
+      });
+    }
   }, []);
 
   useEffect(() => {

@@ -172,3 +172,63 @@ class CMSAPIService:
             "document_id": source_id
         }
 
+    def publish_versioned_record(
+        self,
+        document: Dict[str, Any],
+        version: Dict[str, Any],
+        changes: Optional[List[Dict[str, Any]]] = None,
+        previous_version: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """
+        Publish an APPROVED regulatory document version to WordPress without
+        creating duplicate posts. Updates the existing Knowledge Library record
+        with current version metadata, previous version reference, and amendment summary.
+        """
+        if version.get("approval_status") != "APPROVED":
+            return {
+                "success": False,
+                "action": "rejected_unapproved",
+                "wp_id": None,
+                "status_code": 403,
+                "document_id": document.get("document_code"),
+                "error": "Only APPROVED versions may be published to WordPress CMS.",
+            }
+
+        doc_code = document.get("document_code")
+        changes = changes or []
+        amendment_rows = "".join(
+            f"<li><strong>{c.get('section_reference')}</strong> ({c.get('change_category')}): {c.get('impact_description')}</li>"
+            for c in changes[:10]
+        ) or "<li>Initial baseline publication.</li>"
+
+        prev_ref = (
+            f"{previous_version.get('version_number')} ({previous_version.get('content_hash', '')[:12]})"
+            if previous_version
+            else "None (Initial)"
+        )
+
+        record = {
+            "document_id": doc_code,
+            "title": f"{document.get('document_name')} [{version.get('version_number')}]",
+            "document_type": document.get("document_type", "Acts"),
+            "category_slug": (document.get("document_type", "acts")).lower(),
+            "issuing_authority": document.get("issuing_authority", ""),
+            "jurisdiction": document.get("jurisdiction", "India"),
+            "government_level": "State" if document.get("state") else "Central",
+            "offering": "Regulatory Compliance",
+            "industry": "Cross-Industry",
+            "publication_date": version.get("publication_date") or "",
+            "effective_date": version.get("effective_date") or "",
+            "source_url": document.get("source_url") or "",
+            "verification_status": f"APPROVED ({version.get('version_number')})",
+            "status": "publish",
+            "slug": f"doc-{str(doc_code).lower().replace('/', '-').replace(' ', '-')}",
+            "extracted_summary": (
+                f"Version {version.get('version_number')} (Official Amendment: {version.get('official_amendment_number') or 'N/A'}) | "
+                f"Previous Version: {prev_ref} | Summary: {version.get('change_summary') or 'Baseline'} "
+                f"<ul>{amendment_rows}</ul>"
+            ),
+        }
+        return self.create_or_update_compliance_record(record)
+
+

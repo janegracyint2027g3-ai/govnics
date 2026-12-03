@@ -32,6 +32,8 @@ import RiskAssessmentPage from "@/pages/grc/RiskAssessmentPage";
 import RemediationCapaPage from "@/pages/grc/RemediationCapaPage";
 import EvidenceRepositoryPage from "@/pages/grc/EvidenceRepositoryPage";
 import RegulatoryMonitoringPage from "@/pages/grc/RegulatoryMonitoringPage";
+import RegulatoryVersionIntelligencePage from "@/pages/grc/RegulatoryVersionIntelligencePage";
+import AutomationMonitoringPage from "@/pages/grc/AutomationMonitoringPage";
 import DepartmentScorecardsPage from "@/pages/grc/DepartmentScorecardsPage";
 import CompanyScorecardsPage from "@/pages/grc/CompanyScorecardsPage";
 import ReportsAnalyticsPage from "@/pages/grc/ReportsAnalyticsPage";
@@ -39,6 +41,7 @@ import AuditTrailPage from "@/pages/grc/AuditTrailPage";
 import SolutionsPage from "@/pages/SolutionsPage";
 import CertificationsPage from "@/pages/CertificationsPage";
 import CaseStudiesPage from "@/pages/CaseStudiesPage";
+import LinkedInQueuePage from "@/pages/LinkedInQueuePage";
 import { AuthProvider } from "@/context/AuthContext";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { TelemetryTracker } from "@/components/analytics/TelemetryTracker";
@@ -125,6 +128,22 @@ function App() {
             }
           />
           <Route
+            path="/grc/version-intelligence"
+            element={
+              <ProtectedRoute>
+                <RegulatoryVersionIntelligencePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/automation-monitoring"
+            element={
+              <ProtectedRoute>
+                <AutomationMonitoringPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/grc/department-scorecards"
             element={
               <ProtectedRoute>
@@ -182,6 +201,7 @@ function App() {
           <Route path="/partners" element={<PartnersPage />} />
           <Route path="/careers" element={<Navigate to="/about" replace />} />
           <Route path="/analytics" element={<AnalyticsPage />} />
+          <Route path="/linkedin-queue" element={<LinkedInQueuePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>

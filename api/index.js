@@ -7,6 +7,7 @@ import authMe from './_handlers/auth/me.js';
 import authLogout from './_handlers/auth/logout.js';
 import authCheckAvailability from './_handlers/auth/check-availability.js';
 import authSessions from './_handlers/auth/sessions.js';
+import authVisitorSession from './_handlers/auth/visitor-session.js';
 import companyProfile from './_handlers/company/profile.js';
 
 import complianceChecklist from './_handlers/compliance/checklist.js';
@@ -44,6 +45,8 @@ import regulatoryIndustry from './_handlers/regulatory/industry.js';
 import regulatoryMonitoring from './_handlers/regulatory/monitoring.js';
 import regulatoryLegalReview from './_handlers/regulatory/legal-review.js';
 import regulatoryJobs from './_handlers/regulatory/jobs.js';
+import versioningApi from './_handlers/versioning/index.js';
+import automationApi from './_handlers/automation/index.js';
 
 import integrationsRegistry from './_handlers/integrations/registry.js';
 import integrationsWebhooks from './_handlers/integrations/webhooks.js';
@@ -92,6 +95,7 @@ const exactRoutes = {
   '/api/auth/logout': authLogout,
   '/api/auth/check-availability': authCheckAvailability,
   '/api/auth/sessions': authSessions,
+  '/api/auth/visitor-session': authVisitorSession,
   '/api/company/profile': companyProfile,
 
   '/api/compliance/checklist': complianceChecklist,
@@ -129,6 +133,17 @@ const exactRoutes = {
   '/api/regulatory/monitoring': regulatoryMonitoring,
   '/api/regulatory/legal-review': regulatoryLegalReview,
   '/api/regulatory/jobs': regulatoryJobs,
+
+  '/api/versioning': versioningApi,
+  '/api/versioning/summary': versioningApi,
+  '/api/versioning/documents': versioningApi,
+  '/api/versioning/compare': versioningApi,
+  '/api/versioning/approve': versioningApi,
+
+  '/api/automation/overview': automationApi,
+  '/api/automation/toggle': automationApi,
+  '/api/automation/trigger': automationApi,
+  '/api/automation/retry': automationApi,
 
   '/api/integrations/registry': integrationsRegistry,
   '/api/integrations/webhooks': integrationsWebhooks,
