@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-import { useAdminAuth } from "@/context/AdminAuthContext";
 import { Layout } from "@/components/layout/Layout";
 import { 
   ShieldCheck, Lock, Mail, Eye, EyeOff, 
@@ -10,7 +9,6 @@ import {
 
 export default function LoginPage() {
   const { login, isAuthenticated } = useAuth();
-  const { login: adminLogin } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [identifier, setIdentifier] = useState("");
@@ -55,9 +53,14 @@ export default function LoginPage() {
       const result = await login(trimmedId, password);
 
       if (!result.success && trimmedId.includes("@")) {
-        const adminRes = await adminLogin(trimmedId, password);
-        if (adminRes.success) {
-          navigate("/admin", { replace: true });
+        const handoffResp = await fetch("/api/admin/auth/handoff", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: trimmedId, password }),
+        });
+        const handoffJson = await handoffResp.json().catch(() => ({}));
+        if (handoffResp.ok && handoffJson.redirectUrl) {
+          window.location.href = handoffJson.redirectUrl;
           return;
         }
       }

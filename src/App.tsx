@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "@/pages/Index";
 import IndustryDetailPage from "@/pages/IndustryDetailPage";
@@ -43,22 +44,14 @@ import CertificationsPage from "@/pages/CertificationsPage";
 import CaseStudiesPage from "@/pages/CaseStudiesPage";
 import LinkedInQueuePage from "@/pages/LinkedInQueuePage";
 import { AuthProvider } from "@/context/AuthContext";
-import { AdminAuthProvider, AdminProtectedRoute } from "@/context/AdminAuthContext";
-import AdminLoginPage from "@/pages/admin/AdminLoginPage";
-import AdminOverviewPage from "@/pages/admin/AdminOverviewPage";
-import AdminUsersPage from "@/pages/admin/AdminUsersPage";
-import AdminApplicationsPage from "@/pages/admin/AdminApplicationsPage";
-import AdminLeadsPage from "@/pages/admin/AdminLeadsPage";
-import AdminConsultationsPage from "@/pages/admin/AdminConsultationsPage";
-import AdminAnalyticsPage from "@/pages/admin/AdminAnalyticsPage";
-import AdminContentPage from "@/pages/admin/AdminContentPage";
-import AdminKnowledgeLibraryPage from "@/pages/admin/AdminKnowledgeLibraryPage";
-import AdminKnowledgeGraphPage from "@/pages/admin/AdminKnowledgeGraphPage";
-import AdminAgentsPage from "@/pages/admin/AdminAgentsPage";
-import AdminRolesPage from "@/pages/admin/AdminRolesPage";
-import AdminIntegrationsPage from "@/pages/admin/AdminIntegrationsPage";
-import AdminAuditLogsPage from "@/pages/admin/AdminAuditLogsPage";
-import AdminSettingsPage from "@/pages/admin/AdminSettingsPage";
+
+const ExternalAdminRedirect = () => {
+  useEffect(() => {
+    const target = import.meta.env.VITE_ADMIN_APP_URL || "https://govenics-admin.vercel.app";
+    window.location.replace(target);
+  }, []);
+  return null;
+};
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { TelemetryTracker } from "@/components/analytics/TelemetryTracker";
 
@@ -66,8 +59,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <AdminAuthProvider>
-          <TelemetryTracker />
+        <TelemetryTracker />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/login" element={<LoginPage />} />
@@ -219,27 +211,10 @@ function App() {
           <Route path="/careers" element={<Navigate to="/about" replace />} />
           <Route path="/analytics" element={<AnalyticsPage />} />
           <Route path="/linkedin-queue" element={<LinkedInQueuePage />} />
-
-          {/* GOVENICS Super Admin Portal (/admin/*) */}
-          <Route path="/admin/login" element={<AdminLoginPage />} />
-          <Route path="/admin" element={<AdminProtectedRoute><AdminOverviewPage /></AdminProtectedRoute>} />
-          <Route path="/admin/users" element={<AdminProtectedRoute><AdminUsersPage /></AdminProtectedRoute>} />
-          <Route path="/admin/applications" element={<AdminProtectedRoute><AdminApplicationsPage /></AdminProtectedRoute>} />
-          <Route path="/admin/leads" element={<AdminProtectedRoute><AdminLeadsPage /></AdminProtectedRoute>} />
-          <Route path="/admin/consultations" element={<AdminProtectedRoute><AdminConsultationsPage /></AdminProtectedRoute>} />
-          <Route path="/admin/analytics" element={<AdminProtectedRoute><AdminAnalyticsPage /></AdminProtectedRoute>} />
-          <Route path="/admin/content" element={<AdminProtectedRoute><AdminContentPage /></AdminProtectedRoute>} />
-          <Route path="/admin/knowledge-library" element={<AdminProtectedRoute><AdminKnowledgeLibraryPage /></AdminProtectedRoute>} />
-          <Route path="/admin/knowledge-graph" element={<AdminProtectedRoute><AdminKnowledgeGraphPage /></AdminProtectedRoute>} />
-          <Route path="/admin/agents" element={<AdminProtectedRoute><AdminAgentsPage /></AdminProtectedRoute>} />
-          <Route path="/admin/roles" element={<AdminProtectedRoute><AdminRolesPage /></AdminProtectedRoute>} />
-          <Route path="/admin/integrations" element={<AdminProtectedRoute><AdminIntegrationsPage /></AdminProtectedRoute>} />
-          <Route path="/admin/audit-logs" element={<AdminProtectedRoute><AdminAuditLogsPage /></AdminProtectedRoute>} />
-          <Route path="/admin/settings" element={<AdminProtectedRoute><AdminSettingsPage /></AdminProtectedRoute>} />
-
+          <Route path="/admin/*" element={<ExternalAdminRedirect />} />
+          <Route path="/admin" element={<ExternalAdminRedirect />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-        </AdminAuthProvider>
       </AuthProvider>
     </BrowserRouter>
   );

@@ -78,6 +78,34 @@ export default async function handler(req, res) {
 
   try {
     // ── Public Admin Auth Endpoints ─────────────────────────────────────────
+    // ── Cross-Origin Admin Handoff (Single-Use Code + State in Redis, NO tokens in URL) ──
+    if (pathname === "/api/admin/auth/handoff" && req.method === "POST") {
+      const result = await adminLogin(body.email, body.password, ip, userAgent);
+      if (!result.ok) return errorResponse(res, result.status, result.error);
+
+      const cryptoMod = await import("crypto");
+      const code = cryptoMod.randomBytes(24).toString("hex");
+      const state = body.state || cryptoMod.randomBytes(16).toString("hex");
+      await redis.setex(
+        `gov:admin:handoff:${code}`,
+        120,
+        JSON.stringify({
+          adminId: result.admin.id,
+          email: result.admin.email,
+          roleCode: result.admin.roleCode,
+          state,
+          ip,
+        })
+      );
+
+      const adminAppBase = (process.env.ADMIN_APP_URL || "https://govenics-admin.vercel.app").replace(/\/$/, "");
+      return successResponse(res, {
+        code,
+        state,
+        redirectUrl: `${adminAppBase}/auth/callback?code=${encodeURIComponent(code)}&state=${encodeURIComponent(state)}`,
+      });
+    }
+
     if (pathname === "/api/admin/auth/login" && req.method === "POST") {
       const result = await adminLogin(body.email, body.password, ip, userAgent);
       if (!result.ok) return errorResponse(res, result.status, result.error);
