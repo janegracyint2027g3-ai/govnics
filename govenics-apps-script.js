@@ -48,30 +48,26 @@ var CONFIG = {
 var EMAIL_CONFIG = {
   name: "Govenics GRC Notification Engine",
   website: "https://govenics.com",
-  replyTo: "poojasri.aram@gmail.com",
+  replyTo: "janegracy.int2027g3@gmail.com",
 
   // Inbound Business Leads, Consultations & Strategy Sessions
   salesEmails: [
-    "bv@trustflow.in",
-    "poojasri.aram@gmail.com"
+    "janegracy.int2027g3@gmail.com"
   ],
 
   // Career Applications & Monthly Resume Digests
   careerEmails: [
-    "bv@trustflow.in",
-    "poojasri.aram@gmail.com"
+    "janegracy.int2027g3@gmail.com"
   ],
 
   // Paid Ad & Campaign Lead Generation
   adCampaignEmails: [
-    "bv@trustflow.in",
-    "poojasri.aram@gmail.com"
+    "janegracy.int2027g3@gmail.com"
   ],
 
-  // Executive Analytics Reports
+  // Executive Analytics Reports (Daily, Weekly, Monthly)
   reportEmails: [
     "bv@trustflow.in",
-    "poojasri.aram@gmail.com",
     "janegracy.int2027g3@gmail.com"
   ]
 };
@@ -598,21 +594,19 @@ function doPost(e) {
     var row = syncHeadersAndBuildRow(sheet, fields, TAB_CONFIGS[canonicalName]);
     sheet.appendRow(row);
 
-    // Send real-time email notification (Safe try/catch)
-    var isTelemetryOnly = (
-      canonicalName === "Traffic_Analytics" ||
-      canonicalName === "Behavior_Metrics" ||
-      canonicalName === "User_Behaviour" ||
-      canonicalName === "Engagement_Metrics" ||
-      canonicalName === "Exit_Intent_Feedback"
+    // Send user confirmation only for genuine form/account submissions (never for telemetry, sessions, tokens, or logins).
+    // Govenics Lead Engine internal alert emails are disabled to prevent unwanted inbox flooding.
+    var isUserConfirmationEligible = (
+      canonicalName === "Contact_Form" ||
+      canonicalName === "Inbound_Leads" ||
+      canonicalName === "Strategy_Session_Bookings" ||
+      canonicalName === "Course_Enquiries" ||
+      canonicalName === "Partner_Applications" ||
+      canonicalName === "Registered_Users" ||
+      canonicalName === "Newsletter_Subscribers"
     );
 
-    if (!isTelemetryOnly) {
-      try {
-        sendLeadNotification(fields, sheet.getName());
-      } catch(mailErr) {
-        console.warn("Lead notification email warning: " + mailErr.toString());
-      }
+    if (isUserConfirmationEligible) {
       try {
         sendUserConfirmationEmail(fields, sheet.getName());
       } catch(confErr) {
@@ -793,6 +787,14 @@ function sendCareerEmailWithResume(data, attachments, driveLink) {
 }
 
 function sendLeadNotification(data, tableName) {
+  // Disabled: Govenics Lead Engine instant emails removed per user request.
+  // Only Daily, Weekly, and Monthly Executive Reports (to bv@trustflow.in & janegracy.int2027g3@gmail.com)
+  // and HR/Career emails (to janegracy.int2027g3@gmail.com) are sent.
+  console.log("ℹ️ Govenics Lead Engine email suppressed for table: " + tableName);
+  return;
+}
+
+function sendLeadNotification_LEGACY_DISABLED(data, tableName) {
   var isStrategy = (tableName === "Strategy_Session_Bookings");
   var isRegistered = (tableName === "Registered_Users");
   var formattedName = tableName.replace(/_/g, ' ');
@@ -1315,10 +1317,9 @@ var ANALYTICS_CONFIG = {
   brandName: "GOVENICS GRC",
   parentOrg: "A Division of ISI Group | Established 1985",
   
-  // Executive Recipients
+  // Executive Recipients (Daily, Weekly, Monthly Reports only)
   recipients: [
     "bv@trustflow.in",
-    "poojasri.aram@gmail.com",
     "janegracy.int2027g3@gmail.com"
   ],
   
@@ -1349,10 +1350,9 @@ var ANALYTICS_CONFIG = {
   brandName: "GOVENICS GRC",
   parentOrg: "A Division of ISI Group | Established 1985",
   
-  // Executive Report Distribution List
+  // Executive Report Distribution List (Daily, Weekly, Monthly Reports only)
   recipients: [
     "bv@trustflow.in",
-    "poojasri.aram@gmail.com",
     "janegracy.int2027g3@gmail.com"
   ],
   

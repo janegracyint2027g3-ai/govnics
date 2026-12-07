@@ -14,10 +14,9 @@ var ANALYTICS_CONFIG = {
   brandName: "GOVENICS GRC",
   parentOrg: "A Division of ISI Group | Established 1985",
   
-  // Executive Report Distribution List
+  // Executive Report Distribution List (Daily, Weekly, Monthly Reports only)
   recipients: [
     "bv@trustflow.in",
-    "poojasri.aram@gmail.com",
     "janegracy.int2027g3@gmail.com"
   ],
   

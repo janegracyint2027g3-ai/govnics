@@ -94,8 +94,28 @@ export default function LoginPage() {
       if (!result.success) {
         setError(result.error || "Invalid credentials. Please check your user ID/email and password.");
       } else {
-        const from = (location.state as any)?.from?.pathname || "/dashboard";
-        navigate(from, { replace: true });
+        const targetPath = (location.state as any)?.from?.pathname || "/grc/overview";
+        try {
+          const jwt = localStorage.getItem("govenics_jwt");
+          const compHandoff = await fetch("/api/auth/compliance-handoff", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+              "Content-Type": "application/json",
+              ...(jwt ? { Authorization: `Bearer ${jwt}` } : {}),
+            },
+            body: JSON.stringify({ next: targetPath }),
+          });
+          const compJson = await compHandoff.json().catch(() => ({}));
+          if (compHandoff.ok && compJson.redirectUrl) {
+            window.location.href = compJson.redirectUrl;
+            return;
+          }
+        } catch {
+          // fallback below if handoff fails
+        }
+        const fallbackBase = (import.meta.env.VITE_COMPLIANCE_APP_URL || "https://govenics-compliance.vercel.app").replace(/\/$/, "");
+        window.location.href = `${fallbackBase}${targetPath}`;
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "An unexpected error occurred during login.";

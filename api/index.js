@@ -8,6 +8,7 @@ import authLogout from './_handlers/auth/logout.js';
 import authCheckAvailability from './_handlers/auth/check-availability.js';
 import authSessions from './_handlers/auth/sessions.js';
 import authVisitorSession from './_handlers/auth/visitor-session.js';
+import authComplianceHandoff from './_handlers/auth/compliance-handoff.js';
 import companyProfile from './_handlers/company/profile.js';
 
 import complianceChecklist from './_handlers/compliance/checklist.js';
@@ -97,6 +98,7 @@ const exactRoutes = {
   '/api/auth/check-availability': authCheckAvailability,
   '/api/auth/sessions': authSessions,
   '/api/auth/visitor-session': authVisitorSession,
+  '/api/auth/compliance-handoff': authComplianceHandoff,
   '/api/company/profile': companyProfile,
 
   '/api/compliance/checklist': complianceChecklist,

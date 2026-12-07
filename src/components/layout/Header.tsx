@@ -55,6 +55,34 @@ export const Header = () => {
   const { pathname } = useLocation();
   const { user, isAuthenticated, logout, remainingMinutes } = useAuth();
 
+  const launchCompliancePortal = async (targetPath: string) => {
+    setProfileDropdownOpen(false);
+    setMobileOpen(false);
+    const fallbackBase = (
+      import.meta.env.VITE_COMPLIANCE_APP_URL || "https://govenics-compliance.vercel.app"
+    ).replace(/\/$/, "");
+    try {
+      const jwt = localStorage.getItem("govenics_jwt");
+      const resp = await fetch("/api/auth/compliance-handoff", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          ...(jwt ? { Authorization: `Bearer ${jwt}` } : {}),
+        },
+        body: JSON.stringify({ next: targetPath }),
+      });
+      const json = await resp.json().catch(() => ({}));
+      if (resp.ok && json.redirectUrl) {
+        window.location.href = json.redirectUrl;
+        return;
+      }
+    } catch {
+      // fall back to direct navigation
+    }
+    window.location.href = `${fallbackBase}${targetPath}`;
+  };
+
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -596,22 +624,22 @@ export const Header = () => {
                 </div>
 
                 <div className="pt-2 border-t border-slate-100 flex flex-col gap-1">
-                  <Link 
-                    to="/dashboard" 
-                    onClick={() => setProfileDropdownOpen(false)}
-                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => launchCompliancePortal("/dashboard")}
+                    className="w-full flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors text-left"
                   >
                     <LayoutDashboard className="w-3.5 h-3.5 text-blue-600" />
                     <span>Company Dashboard</span>
-                  </Link>
-                  <Link 
-                    to="/compliance-assessment" 
-                    onClick={() => setProfileDropdownOpen(false)}
-                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors"
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => launchCompliancePortal("/compliance-assessment")}
+                    className="w-full flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors text-left"
                   >
                     <CheckSquare className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Compliance Checklist</span>
-                  </Link>
+                  </button>
                   <div className="pt-1.5 mt-1 border-t border-slate-100">
                     <div className="px-1.5 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
                       Compliance Management
@@ -632,26 +660,26 @@ export const Header = () => {
                         { to: "/grc/reports", label: "Reports & Analytics" },
                         { to: "/grc/audit-trail", label: "Audit Trail" },
                       ].map(item => (
-                        <Link
+                        <button
+                          type="button"
                           key={item.to}
-                          to={item.to}
-                          onClick={() => setProfileDropdownOpen(false)}
-                          className="flex items-center gap-2 px-1.5 py-1 rounded-lg hover:bg-indigo-50 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 transition-colors"
+                          onClick={() => launchCompliancePortal(item.to)}
+                          className="w-full flex items-center gap-2 px-1.5 py-1 rounded-lg hover:bg-indigo-50 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 transition-colors text-left"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
                           <span>{item.label}</span>
-                        </Link>
+                        </button>
                       ))}
                     </div>
                   </div>
-                  <Link 
-                    to="/sgrc/e-library" 
-                    onClick={() => setProfileDropdownOpen(false)}
-                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => launchCompliancePortal("/sgrc/e-library")}
+                    className="w-full flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors text-left"
                   >
                     <User className="w-3.5 h-3.5 text-slate-400" />
                     <span>My e-Library Portal</span>
-                  </Link>
+                  </button>
                   <button
                     onClick={() => {
                       logout();
@@ -1003,30 +1031,22 @@ export const Header = () => {
                   <div className="text-[9px] text-slate-550 font-semibold">Sector: {user?.industry}</div>
                   <div className="text-[9px] text-slate-550 font-semibold">Scope: {user?.geoFootprint}</div>
                 </div>
-                <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="w-full block">
-                  <button className="w-full py-2.5 bg-blue-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
-                    <LayoutDashboard className="w-3.5 h-3.5" />
-                    <span>Company Dashboard</span>
-                  </button>
-                </Link>
-                <Link to="/compliance-assessment" onClick={() => setMobileOpen(false)} className="w-full block">
-                  <button className="w-full py-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
-                    <CheckSquare className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Compliance Checklist</span>
-                  </button>
-                </Link>
-                <Link to="/grc/overview" onClick={() => setMobileOpen(false)} className="w-full block">
-                  <button className="w-full py-2.5 bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>Compliance Management Hub</span>
-                  </button>
-                </Link>
-                <Link to="/sgrc/e-library" onClick={() => setMobileOpen(false)} className="w-full block">
-                  <button className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border border-slate-250">
-                    <User className="w-3.5 h-3.5 text-slate-500" />
-                    <span>My e-Library Portal</span>
-                  </button>
-                </Link>
+                <button type="button" onClick={() => launchCompliancePortal("/dashboard")} className="w-full py-2.5 bg-blue-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                  <LayoutDashboard className="w-3.5 h-3.5" />
+                  <span>Company Dashboard</span>
+                </button>
+                <button type="button" onClick={() => launchCompliancePortal("/compliance-assessment")} className="w-full py-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                  <CheckSquare className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Compliance Checklist</span>
+                </button>
+                <button type="button" onClick={() => launchCompliancePortal("/grc/overview")} className="w-full py-2.5 bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
+                  <span>Compliance Management Hub</span>
+                </button>
+                <button type="button" onClick={() => launchCompliancePortal("/sgrc/e-library")} className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border border-slate-250">
+                  <User className="w-3.5 h-3.5 text-slate-500" />
+                  <span>My e-Library Portal</span>
+                </button>
                 <button
                   onClick={() => {
                     logout();
