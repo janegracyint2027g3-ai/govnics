@@ -43,13 +43,13 @@ export default function LoginPage() {
     window.location.href = `${fallbackBase}${targetPath}`;
   };
 
-  const getRequestedComplianceTarget = () => {
+  const getComplianceRedirectParam = () => {
     const params = new URLSearchParams(location.search);
     const qRedirect = params.get("redirect");
     if (qRedirect && qRedirect.startsWith("/") && !qRedirect.startsWith("//")) {
       return qRedirect;
     }
-    return (location.state as any)?.from?.pathname || "/grc/overview";
+    return null;
   };
 
   // Redirect if already authenticated
@@ -67,7 +67,13 @@ export default function LoginPage() {
     }
 
     if (isAuthenticated) {
-      redirectToCompliance(getRequestedComplianceTarget());
+      const externalTarget = getComplianceRedirectParam();
+      if (externalTarget) {
+        redirectToCompliance(externalTarget);
+      } else {
+        const from = (location.state as any)?.from?.pathname || "/dashboard";
+        navigate(from, { replace: true });
+      }
     }
   }, [isAuthenticated, navigate, location]);
 
@@ -128,7 +134,13 @@ export default function LoginPage() {
       if (!result.success) {
         setError(result.error || "Invalid credentials. Please check your user ID/email and password.");
       } else {
-        await redirectToCompliance(getRequestedComplianceTarget());
+        const externalTarget = getComplianceRedirectParam();
+        if (externalTarget) {
+          await redirectToCompliance(externalTarget);
+        } else {
+          const from = (location.state as any)?.from?.pathname || "/dashboard";
+          navigate(from, { replace: true });
+        }
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "An unexpected error occurred during login.";

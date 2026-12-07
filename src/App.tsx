@@ -17,12 +17,27 @@ import PartnersPage from "@/pages/PartnersPage";
 import GrcPage from "@/pages/GrcPage";
 import IndustriesPage from "@/pages/IndustriesPage";
 import SgrcServiceDetailPage from "@/pages/SgrcServiceDetailPage";
+import SgrceLibraryPage from "@/pages/SgrceLibraryPage";
 import SgrcEstimatorPage from "@/pages/SgrcEstimatorPage";
 import SgrcServicesListPage from "@/pages/SgrcServicesListPage";
 import SgrcResourcesListPage from "@/pages/SgrcResourcesListPage";
 import AnalyticsPage from "@/pages/AnalyticsPage";
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
+import DashboardPage from "@/pages/DashboardPage";
+import ComplianceOverviewPage from "@/pages/grc/ComplianceOverviewPage";
+import ComplianceAssessmentsPage from "@/pages/grc/ComplianceAssessmentsPage";
+import GapAnalysisPage from "@/pages/grc/GapAnalysisPage";
+import RiskAssessmentPage from "@/pages/grc/RiskAssessmentPage";
+import RemediationCapaPage from "@/pages/grc/RemediationCapaPage";
+import EvidenceRepositoryPage from "@/pages/grc/EvidenceRepositoryPage";
+import RegulatoryMonitoringPage from "@/pages/grc/RegulatoryMonitoringPage";
+import RegulatoryVersionIntelligencePage from "@/pages/grc/RegulatoryVersionIntelligencePage";
+import AutomationMonitoringPage from "@/pages/grc/AutomationMonitoringPage";
+import DepartmentScorecardsPage from "@/pages/grc/DepartmentScorecardsPage";
+import CompanyScorecardsPage from "@/pages/grc/CompanyScorecardsPage";
+import ReportsAnalyticsPage from "@/pages/grc/ReportsAnalyticsPage";
+import AuditTrailPage from "@/pages/grc/AuditTrailPage";
 import SolutionsPage from "@/pages/SolutionsPage";
 import CertificationsPage from "@/pages/CertificationsPage";
 import CaseStudiesPage from "@/pages/CaseStudiesPage";
@@ -65,6 +80,7 @@ const ExternalComplianceRedirect = () => {
   }, []);
   return null;
 };
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { TelemetryTracker } from "@/components/analytics/TelemetryTracker";
 
 function App() {
@@ -76,9 +92,119 @@ function App() {
           <Route path="/" element={<Index />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/dashboard" element={<ExternalComplianceRedirect />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/compliance-assessment" element={<ExternalComplianceRedirect />} />
-          <Route path="/grc/*" element={<ExternalComplianceRedirect />} />
+          <Route
+            path="/grc/overview"
+            element={
+              <ProtectedRoute>
+                <ComplianceOverviewPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/assessments"
+            element={
+              <ProtectedRoute>
+                <ComplianceAssessmentsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/gap-analysis"
+            element={
+              <ProtectedRoute>
+                <GapAnalysisPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/risk-register"
+            element={
+              <ProtectedRoute>
+                <RiskAssessmentPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/remediation"
+            element={
+              <ProtectedRoute>
+                <RemediationCapaPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/evidence"
+            element={
+              <ProtectedRoute>
+                <EvidenceRepositoryPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/regulatory-monitoring"
+            element={
+              <ProtectedRoute>
+                <RegulatoryMonitoringPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/version-intelligence"
+            element={
+              <ProtectedRoute>
+                <RegulatoryVersionIntelligencePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/automation-monitoring"
+            element={
+              <ProtectedRoute>
+                <AutomationMonitoringPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/department-scorecards"
+            element={
+              <ProtectedRoute>
+                <DepartmentScorecardsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/company-scorecards"
+            element={
+              <ProtectedRoute>
+                <CompanyScorecardsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/reports"
+            element={
+              <ProtectedRoute>
+                <ReportsAnalyticsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/grc/audit-trail"
+            element={
+              <ProtectedRoute>
+                <AuditTrailPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/solutions" element={<SolutionsPage />} />
           <Route path="/certifications" element={<CertificationsPage />} />
@@ -93,7 +219,7 @@ function App() {
           <Route path="/sgrc/services" element={<SgrcServicesListPage />} />
           <Route path="/sgrc/services/:serviceId" element={<SgrcServiceDetailPage />} />
           <Route path="/sgrc/resources" element={<SgrcResourcesListPage />} />
-          <Route path="/sgrc/e-library" element={<ExternalComplianceRedirect />} />
+          <Route path="/sgrc/e-library" element={<SgrceLibraryPage />} />
           <Route path="/sgrc/estimator" element={<SgrcEstimatorPage />} />
           <Route path="/resources" element={<ResourceHubPage />} />
           <Route path="/contact" element={<ContactPage />} />
