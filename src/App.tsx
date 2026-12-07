@@ -42,7 +42,7 @@ import SolutionsPage from "@/pages/SolutionsPage";
 import CertificationsPage from "@/pages/CertificationsPage";
 import CaseStudiesPage from "@/pages/CaseStudiesPage";
 import LinkedInQueuePage from "@/pages/LinkedInQueuePage";
-import { AuthProvider } from "@/context/AuthContext";
+import { AuthProvider, getStoredToken } from "@/context/AuthContext";
 
 const ExternalAdminRedirect = () => {
   useEffect(() => {
@@ -56,7 +56,7 @@ const ExternalComplianceRedirect = () => {
   useEffect(() => {
     const targetPath = window.location.pathname || "/grc/overview";
     const base = (import.meta.env.VITE_COMPLIANCE_APP_URL || "https://govenics-compliance.vercel.app").replace(/\/$/, "");
-    const jwt = localStorage.getItem("govenics_jwt");
+    const jwt = getStoredToken();
     fetch("/api/auth/compliance-handoff", {
       method: "POST",
       credentials: "include",

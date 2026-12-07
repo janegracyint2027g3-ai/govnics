@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth, getStoredToken } from "@/context/AuthContext";
 import { Layout } from "@/components/layout/Layout";
 import { 
   ShieldCheck, Lock, Mail, Eye, EyeOff, 
@@ -19,7 +19,7 @@ export default function LoginPage() {
 
   const redirectToCompliance = async (targetPath: string) => {
     try {
-      const jwt = localStorage.getItem("govenics_jwt");
+      const jwt = getStoredToken();
       const compHandoff = await fetch("/api/auth/compliance-handoff", {
         method: "POST",
         credentials: "include",

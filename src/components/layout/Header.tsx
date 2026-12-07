@@ -7,7 +7,7 @@ import {
   LayoutDashboard, CheckSquare
 } from "lucide-react";
 import { whomWeServeClusters } from "@/data/whom-we-serve-data";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth, getStoredToken } from "@/context/AuthContext";
 
 import { offeringsData, megaOfferingsCategories } from "@/data/offerings-data";
 import { solutionsMenuData } from "@/data/solutionsMenuData";
@@ -62,7 +62,7 @@ export const Header = () => {
       import.meta.env.VITE_COMPLIANCE_APP_URL || "https://govenics-compliance.vercel.app"
     ).replace(/\/$/, "");
     try {
-      const jwt = localStorage.getItem("govenics_jwt");
+      const jwt = getStoredToken();
       const resp = await fetch("/api/auth/compliance-handoff", {
         method: "POST",
         credentials: "include",
