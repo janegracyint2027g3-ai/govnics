@@ -3,7 +3,7 @@
 
 import crypto from "crypto";
 import { redis } from "../../_lib/redis.js";
-import { verifyJwt, extractTokenFromRequest } from "../../_lib/auth.js";
+import { getAuthenticatedUser } from "../../_lib/auth.js";
 import { setCorsHeaders, handleOptions, errorResponse, successResponse } from "../../_lib/cors.js";
 
 export default async function handler(req, res) {
@@ -15,19 +15,14 @@ export default async function handler(req, res) {
   }
 
   try {
-    const token = extractTokenFromRequest(req);
-    if (!token) {
-      return errorResponse(res, 401, "Authentication required to launch Compliance Portal.");
-    }
-
-    const decoded = verifyJwt(token);
-    if (!decoded || !decoded.userId) {
+    const user = await getAuthenticatedUser(req);
+    if (!user || !user.userId) {
       return errorResponse(res, 401, "Invalid or expired session.");
     }
 
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
-    const rawNext = typeof body.next === "string" ? body.next.trim() : "/grc/overview";
-    const targetPath = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/grc/overview";
+    const rawNext = typeof body.next === "string" ? body.next.trim() : "/compliance-assessment";
+    const targetPath = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/compliance-assessment";
 
     const code = crypto.randomBytes(24).toString("hex");
     const state = crypto.randomBytes(16).toString("hex");
@@ -36,8 +31,8 @@ export default async function handler(req, res) {
       `gov:compliance:handoff:${code}`,
       120,
       JSON.stringify({
-        userId: decoded.userId,
-        email: decoded.email || "",
+        userId: user.userId,
+        email: user.email || "",
         targetPath,
         state,
       })
