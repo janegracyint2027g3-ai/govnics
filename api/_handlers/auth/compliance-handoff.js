@@ -1,9 +1,8 @@
 // api/_handlers/auth/compliance-handoff.js
-// POST /api/auth/compliance-handoff — Issues single-use authorization code for standalone govenics-compliance app
+// POST /api/auth/compliance-handoff — Issues short-lived signed authorization code for standalone govenics-compliance app
 
 import crypto from "crypto";
-import { redis } from "../../_lib/redis.js";
-import { getAuthenticatedUser } from "../../_lib/auth.js";
+import { getAuthenticatedUser, signJwt } from "../../_lib/auth.js";
 import { setCorsHeaders, handleOptions, errorResponse, successResponse } from "../../_lib/cors.js";
 
 export default async function handler(req, res) {
@@ -24,18 +23,19 @@ export default async function handler(req, res) {
     const rawNext = typeof body.next === "string" ? body.next.trim() : "/compliance-assessment";
     const targetPath = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/compliance-assessment";
 
-    const code = crypto.randomBytes(24).toString("hex");
     const state = crypto.randomBytes(16).toString("hex");
-
-    await redis.setex(
-      `gov:compliance:handoff:${code}`,
-      120,
-      JSON.stringify({
+    const code = signJwt(
+      {
+        purpose: "compliance-handoff",
         userId: user.userId,
+        preferredUserId: user.preferredUserId || user.userId,
         email: user.email || "",
+        fullName: user.fullName || "",
+        companyId: user.companyId || null,
         targetPath,
         state,
-      })
+      },
+      { expiresIn: 120 }
     );
 
     const complianceBaseUrl = (
@@ -44,7 +44,7 @@ export default async function handler(req, res) {
       "https://govenics-compliance.vercel.app"
     ).replace(/\/$/, "");
 
-    const redirectUrl = `${complianceBaseUrl}/auth/callback?code=${code}&state=${state}&next=${encodeURIComponent(targetPath)}`;
+    const redirectUrl = `${complianceBaseUrl}/auth/callback?code=${encodeURIComponent(code)}&state=${state}&next=${encodeURIComponent(targetPath)}`;
     return successResponse(res, { redirectUrl, targetPath });
   } catch (err) {
     console.error("[compliance-handoff] Error:", err);
