@@ -48,6 +48,7 @@ Deno.serve(async (req: Request) => {
         reportingPeriod: new Date().toISOString().slice(0, 10),
         subject: `GOVENICS ALERT | Synchronization Failures Detected (${failedCount} failed)`,
         htmlBody: `<p>Repeated Google Sheets synchronization failures detected: <strong>${failedCount}</strong> failed/exhausted jobs, <strong>${pendingCount}</strong> pending.</p>`,
+        recipientsOverride: [Deno.env.get("GOVENICS_ALERT_RECIPIENT") || "janegracy.int2027g3@gmail.com"],
       });
       alertSent = emailRes.sent;
     }

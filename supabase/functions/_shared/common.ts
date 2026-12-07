@@ -252,6 +252,7 @@ export async function sendEmailSummary(
     htmlBody: string;
     testMode?: boolean;
     testRecipient?: string;
+    recipientsOverride?: string[];
   }
 ): Promise<EmailDeliveryResult> {
   const isTest = params.testMode === true;
@@ -279,8 +280,12 @@ export async function sendEmailSummary(
     }
   }
 
-  const defaultRecipientsRaw = Deno.env.get("GOVENICS_REPORT_RECIPIENTS") ||
-    "bv@trustflow.in,poojasri.aram@gmail.com,janegracy.int2027g3@gmail.com";
+  const isScheduledReport = ["daily_report", "weekly_report", "monthly_report"].includes(params.reportType);
+  const defaultReportRecipientsRaw = Deno.env.get("GOVENICS_REPORT_RECIPIENTS") ||
+    "bv@trustflow.in,janegracy.int2027g3@gmail.com";
+  const defaultAlertRecipient = (
+    Deno.env.get("GOVENICS_ALERT_RECIPIENT") || "janegracy.int2027g3@gmail.com"
+  ).trim();
   const testOnlyRecipient = (
     params.testRecipient ||
     Deno.env.get("GOVENICS_TEST_RECIPIENT") ||
@@ -289,7 +294,11 @@ export async function sendEmailSummary(
 
   const recipients = isTest
     ? (testOnlyRecipient ? [testOnlyRecipient] : [])
-    : defaultRecipientsRaw.split(",").map((s) => s.trim()).filter(Boolean);
+    : params.recipientsOverride && params.recipientsOverride.length > 0
+      ? params.recipientsOverride
+      : isScheduledReport
+        ? defaultReportRecipientsRaw.split(",").map((s) => s.trim()).filter(Boolean)
+        : [defaultAlertRecipient];
 
   const resendKey = (Deno.env.get("RESEND_API_KEY") || "").trim();
   const emailWebhook = (Deno.env.get("EMAIL_WEBHOOK_URL") || "").trim();
