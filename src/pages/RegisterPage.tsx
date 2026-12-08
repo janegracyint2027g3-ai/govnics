@@ -1014,7 +1014,7 @@ export default function RegisterPage() {
                   </div>
 
                   <div className="flex flex-wrap gap-1.5">
-                    {DEFAULT_OPERATIONS.map((op) => {
+                    {Array.from(new Set([...DEFAULT_OPERATIONS, ...businessOperations])).map((op) => {
                       const isSelected = businessOperations.includes(op);
                       return (
                         <button

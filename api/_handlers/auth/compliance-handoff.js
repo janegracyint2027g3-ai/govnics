@@ -3,6 +3,7 @@
 
 import crypto from "crypto";
 import { getAuthenticatedUser, signJwt } from "../../_lib/auth.js";
+import { redis, KEYS } from "../../_lib/redis.js";
 import { setCorsHeaders, handleOptions, errorResponse, successResponse } from "../../_lib/cors.js";
 
 export default async function handler(req, res) {
@@ -23,6 +24,18 @@ export default async function handler(req, res) {
     const rawNext = typeof body.next === "string" ? body.next.trim() : "/compliance-assessment";
     const targetPath = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/compliance-assessment";
 
+    let company = null;
+    if (user.companyId) {
+      try {
+        const companyRaw = await redis.get(KEYS.company(user.companyId));
+        if (companyRaw) {
+          company = typeof companyRaw === "string" ? JSON.parse(companyRaw) : companyRaw;
+        }
+      } catch {
+        /* non-fatal */
+      }
+    }
+
     const state = crypto.randomBytes(16).toString("hex");
     const code = signJwt(
       {
@@ -31,7 +44,27 @@ export default async function handler(req, res) {
         preferredUserId: user.preferredUserId || user.userId,
         email: user.email || "",
         fullName: user.fullName || "",
+        mobileNumber: user.mobileNumber || "",
+        designation: user.designation || user.role || "",
         companyId: user.companyId || null,
+        company: company
+          ? {
+              companyId: company.companyId,
+              companyName: company.companyName || "",
+              officialWebsite: company.officialWebsite || "",
+              country: company.country || "India",
+              state: company.state || "",
+              city: company.city || "",
+              industrySector: company.industrySector || "",
+              subIndustry: company.subIndustry || "",
+              employeeCount: company.employeeCount ?? null,
+              companySize: company.companySize || "",
+              businessOperations: Array.isArray(company.businessOperations)
+                ? company.businessOperations
+                : [],
+              businessRegistrationType: company.businessRegistrationType || "",
+            }
+          : null,
         targetPath,
         state,
       },
