@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 export default function LoginPage() {
-  const { login, isAuthenticated } = useAuth();
+  const { login, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [identifier, setIdentifier] = useState("");
@@ -64,6 +64,14 @@ export default function LoginPage() {
       meta.name = 'description';
       meta.content = descContent;
       document.head.appendChild(meta);
+    }
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("logged_out") === "1") {
+      logout().finally(() => {
+        navigate("/login", { replace: true });
+      });
+      return;
     }
 
     if (isAuthenticated) {
