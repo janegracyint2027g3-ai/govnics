@@ -82,6 +82,7 @@ const ExternalComplianceRedirect = () => {
 };
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { TelemetryTracker } from "@/components/analytics/TelemetryTracker";
+import OrganisationManagementPage from "@/pages/OrganisationManagementPage";
 
 function App() {
   return (
@@ -170,6 +171,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <AutomationMonitoringPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/organisation-management"
+            element={
+              <ProtectedRoute>
+                <OrganisationManagementPage />
               </ProtectedRoute>
             }
           />

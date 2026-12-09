@@ -33,6 +33,7 @@ export interface CompanyProfile {
   companySize: string;
   businessOperations: string[];
   businessRegistrationType?: string;
+  additionalOrganizations?: any[];
 }
 
 export interface RegisterData {
@@ -52,6 +53,7 @@ export interface RegisterData {
   companySize: string;
   businessOperations: string[];
   businessRegistrationType?: string;
+  additionalOrganizations?: any[];
 }
 
 export interface UserSession {

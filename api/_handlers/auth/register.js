@@ -51,6 +51,7 @@ export default async function handler(req, res) {
       companySize,
       businessOperations,
       businessRegistrationType,
+      additionalOrganizations,
     } = req.body || {};
 
     // ─── Input Validation ─────────────────────────────────────────────────
@@ -195,6 +196,73 @@ export default async function handler(req, res) {
     pipeline.set(KEYS.company(companyId), JSON.stringify(companyRecord));
     // User-to-company mapping (permanent)
     pipeline.set(KEYS.userCompany(internalUserId), companyId);
+    // Multi-organisation membership set (primary + additional organisations)
+    pipeline.sadd(`govenics:user:orgs:${internalUserId}`, companyId);
+    pipeline.set(
+      `govenics:org:members:${companyId}`,
+      JSON.stringify([
+        {
+          userId: internalUserId,
+          fullName: userRecord.fullName,
+          email: normalizedEmail,
+          role: "Organization Administrator",
+          status: "Active",
+          joinedAt: now,
+        },
+      ])
+    );
+
+    const extraOrgRecords = [];
+    if (Array.isArray(additionalOrganizations)) {
+      for (const extra of additionalOrganizations) {
+        if (!extra?.companyName?.trim()) continue;
+        const addOrgId = uuidv4();
+        const addRecord = {
+          companyId: addOrgId,
+          ownerId: internalUserId,
+          companyName: extra.companyName.trim(),
+          businessRegistrationType: extra.entityType || "",
+          cinOrLlpin: extra.cinOrLlpin || "",
+          registeredAddress: extra.registeredAddress || "",
+          country: extra.country || "India",
+          state: extra.state || "",
+          city: extra.city || "",
+          industrySector: extra.primaryIndustry || "",
+          secondaryIndustries: Array.isArray(extra.secondaryIndustries)
+            ? extra.secondaryIndustries
+            : [],
+          businessOperations: Array.isArray(extra.businessActivities)
+            ? extra.businessActivities
+            : typeof extra.businessActivities === "string"
+            ? extra.businessActivities.split(",").map((s) => s.trim()).filter(Boolean)
+            : [],
+          mcaClassification: extra.mcaClassification || "",
+          nicCode: extra.nicCode || "",
+          employeeCount: extra.employeeCount ? Number(extra.employeeCount) : null,
+          turnoverRange: extra.turnoverRange || "",
+          establishmentsCount: Number(extra.establishmentsCount) || 1,
+          gstDetails: extra.gstDetails || "",
+          createdAt: now,
+          updatedAt: now,
+        };
+        extraOrgRecords.push(addRecord);
+        pipeline.set(KEYS.company(addOrgId), JSON.stringify(addRecord));
+        pipeline.sadd(`govenics:user:orgs:${internalUserId}`, addOrgId);
+        pipeline.set(
+          `govenics:org:members:${addOrgId}`,
+          JSON.stringify([
+            {
+              userId: internalUserId,
+              fullName: userRecord.fullName,
+              email: normalizedEmail,
+              role: "Organization Administrator",
+              status: "Active",
+              joinedAt: now,
+            },
+          ])
+        );
+      }
+    }
     // Registration metadata (permanent)
     pipeline.set(KEYS.registration(internalUserId), JSON.stringify(registrationMeta));
     // Master set of all registered user IDs
@@ -315,6 +383,8 @@ export default async function handler(req, res) {
         country,
         accountStatus: "active",
       },
+      company: companyRecord,
+      organizations: [companyRecord, ...extraOrgRecords],
     });
   } catch (err) {
     console.error("[register] Error:", err);
