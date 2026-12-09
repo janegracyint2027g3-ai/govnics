@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import { whomWeServeClusters } from "@/data/whom-we-serve-data";
 import { useAuth, getStoredToken } from "@/context/AuthContext";
-import { OrganisationSwitcher } from "./OrganisationSwitcher";
 
 import { offeringsData, megaOfferingsCategories } from "@/data/offerings-data";
 import { solutionsMenuData } from "@/data/solutionsMenuData";
@@ -547,8 +546,6 @@ export const Header = () => {
               </Link>
             </>
           ) : (
-            <div className="flex items-center gap-2">
-            <OrganisationSwitcher />
             <div className="relative">
             <button 
               onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
@@ -696,7 +693,6 @@ export const Header = () => {
                 </div>
               </div>
             )}
-          </div>
           </div>
         )}
       </div>

@@ -2,15 +2,9 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { Layout } from "@/components/layout/Layout";
-import {
-  RegistrationStep3MultiOrg,
-  RegistrationStep4Review,
-  RegistrationStep5Success,
-  type AdditionalOrgItem,
-} from "@/components/register/RegistrationSteps345";
 import { 
   ShieldCheck, Lock, Mail, User as UserIcon, 
-  ArrowRight, ArrowLeft, AlertCircle,
+  ArrowRight, ArrowLeft, AlertCircle, CheckCircle2,
   Phone, Eye, EyeOff, Sparkles, Check,
   X
 } from "lucide-react";
@@ -96,13 +90,9 @@ export default function RegisterPage() {
   const { register, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
-  // Active Tab: 1 = "basic", 2 = "company", 3 = "multi_org", 4 = "review", 5 = "success"
-  const [activeTab, setActiveTab] = useState<"basic" | "company" | "multi_org" | "review" | "success">("basic");
+  // Active Tab: 1 = "basic" (Basic Information), 2 = "company" (Company Information), 3 = "success"
+  const [activeTab, setActiveTab] = useState<"basic" | "company" | "success">("basic");
   const [error, setError] = useState<string | null>(null);
-  const [managesMultiple, setManagesMultiple] = useState(false);
-  const [additionalOrgs, setAdditionalOrgs] = useState<AdditionalOrgItem[]>([]);
-  const [reviewConfirmed, setReviewConfirmed] = useState(false);
-  const [provisionedOrgs, setProvisionedOrgs] = useState<any[]>([]);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -311,28 +301,7 @@ export default function RegisterPage() {
     }
   };
 
-  // Move from Tab 2 to Step 3 (Multiple Organisation Management)
-  const handleProceedToMultiOrg = (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    if (!validateBasicInfo()) {
-      setActiveTab("basic");
-      setError("Please check the basic information fields for errors.");
-      return;
-    }
-    if (!validateCompanyInfo()) {
-      setError("Please fill in the required company details.");
-      return;
-    }
-    if (!agreeTerms) {
-      setError("Please accept the Terms of Service and Privacy Policy.");
-      return;
-    }
-    setActiveTab("multi_org");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // Final Submit from Step 4 (Review & Confirmation)
+  // Final Submit from Tab 2
   const handleFinalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -377,7 +346,6 @@ export default function RegisterPage() {
         companySize,
         businessOperations,
         businessRegistrationType,
-        additionalOrganizations: managesMultiple ? additionalOrgs : [],
       };
 
       const result = await register(payload);
@@ -421,21 +389,6 @@ export default function RegisterPage() {
         setError(result.error || "Registration failed. Please check inputs.");
         if (result.errors) setFieldErrors(result.errors);
       } else {
-        const list = (await fetch("/api/organizations/manage", { credentials: "include" }).then((r) => r.json()).catch(() => null))?.organizations || [];
-        setProvisionedOrgs(
-          list.length > 0
-            ? list
-            : [
-                {
-                  companyId: "primary",
-                  companyName: companyName.trim(),
-                  industrySector,
-                  city: city.trim(),
-                  state: state.trim(),
-                  country: country.trim(),
-                },
-              ]
-        );
         setActiveTab("success");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -532,7 +485,7 @@ export default function RegisterPage() {
                 INTERACTIVE TAB HEADER (TAB 1 vs TAB 2)
             ═══════════════════════════════════════════════════════════════ */}
             {activeTab !== "success" && (
-              <div className="bg-white border border-slate-250 p-1.5 rounded-2xl shadow-xs grid grid-cols-2 sm:grid-cols-4 gap-2 text-left">
+              <div className="bg-white border border-slate-250 p-1.5 rounded-2xl shadow-xs grid grid-cols-2 gap-2 text-left">
                 
                 {/* Tab 1 Button */}
                 <button
@@ -604,44 +557,6 @@ export default function RegisterPage() {
                       Done
                     </span>
                   )}
-                </button>
-
-                {/* Step 3 Button */}
-                <button
-                  type="button"
-                  onClick={() => isCompanyValid && setActiveTab("multi_org")}
-                  className={`p-3 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
-                    activeTab === "multi_org"
-                      ? "bg-blue-600 text-white shadow-md shadow-blue-500/20 ring-1 ring-blue-600"
-                      : "hover:bg-slate-100 text-slate-700"
-                  }`}
-                >
-                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black ${
-                    activeTab === "multi_org" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
-                  }`}>3</div>
-                  <div>
-                    <div className="text-xs font-black tracking-tight leading-tight">Multi-Org</div>
-                    <div className={`text-[10px] font-medium leading-none mt-0.5 ${activeTab === "multi_org" ? "text-blue-100" : "text-slate-400"}`}>Additional Entities</div>
-                  </div>
-                </button>
-
-                {/* Step 4 Button */}
-                <button
-                  type="button"
-                  onClick={() => isCompanyValid && setActiveTab("review")}
-                  className={`p-3 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
-                    activeTab === "review"
-                      ? "bg-blue-600 text-white shadow-md shadow-blue-500/20 ring-1 ring-blue-600"
-                      : "hover:bg-slate-100 text-slate-700"
-                  }`}
-                >
-                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black ${
-                    activeTab === "review" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
-                  }`}>4</div>
-                  <div>
-                    <div className="text-xs font-black tracking-tight leading-tight">Review</div>
-                    <div className={`text-[10px] font-medium leading-none mt-0.5 ${activeTab === "review" ? "text-blue-100" : "text-slate-400"}`}>Confirm &amp; Finish</div>
-                  </div>
                 </button>
 
               </div>
@@ -905,7 +820,7 @@ export default function RegisterPage() {
                 TAB 2 CONTENT: COMPANY INFORMATION (COMPACT & BITE-SIZED)
             ═══════════════════════════════════════════════════════════════ */}
             {activeTab === "company" && (
-              <form onSubmit={handleProceedToMultiOrg} className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs space-y-5 text-left animate-fade-in">
+              <form onSubmit={handleFinalSubmit} className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs space-y-5 text-left animate-fade-in">
                 
                 <div className="border-b border-slate-100 pb-3 flex justify-between items-center">
                   <div>
@@ -1187,71 +1102,44 @@ export default function RegisterPage() {
             )}
 
             {/* ═══════════════════════════════════════════════════════════════
-                STEP 3: MULTIPLE ORGANISATION MANAGEMENT
-            ═══════════════════════════════════════════════════════════════ */}
-            {activeTab === "multi_org" && (
-              <RegistrationStep3MultiOrg
-                managesMultiple={managesMultiple}
-                setManagesMultiple={setManagesMultiple}
-                additionalOrgs={additionalOrgs}
-                setAdditionalOrgs={setAdditionalOrgs}
-                onBack={() => setActiveTab("company")}
-                onContinue={() => {
-                  setActiveTab("review");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-              />
-            )}
-
-            {/* ═══════════════════════════════════════════════════════════════
-                STEP 4: REVIEW & CONFIRMATION
-            ═══════════════════════════════════════════════════════════════ */}
-            {activeTab === "review" && (
-              <RegistrationStep4Review
-                personal={{
-                  fullName: fullName.trim(),
-                  email: email.trim().toLowerCase(),
-                  mobileNumber: `${countryCode} ${mobileNumber.trim()}`,
-                  userId: userId.trim().toLowerCase(),
-                }}
-                primaryOrg={{
-                  companyName: companyName.trim(),
-                  industrySector,
-                  subIndustry: subIndustry.trim(),
-                  country: country.trim(),
-                  state: state.trim(),
-                  city: city.trim(),
-                  companySize,
-                  businessOperations,
-                }}
-                additionalOrgs={managesMultiple ? additionalOrgs : []}
-                confirmed={reviewConfirmed}
-                setConfirmed={setReviewConfirmed}
-                isSubmitting={isSubmitting}
-                onEditStep={(step) => setActiveTab(step)}
-                onSubmit={handleFinalSubmit}
-              />
-            )}
-
-            {/* ═══════════════════════════════════════════════════════════════
-                STEP 5: REGISTRATION SUCCESS & WORKSPACE SETUP
+                SUCCESS STATE: ACCOUNT PROVISIONED
             ═══════════════════════════════════════════════════════════════ */}
             {activeTab === "success" && (
-              <RegistrationStep5Success
-                fullName={fullName}
-                organizations={provisionedOrgs}
-                onOpenWorkspace={async (cid) => {
-                  if (cid && cid !== "primary") {
-                    await fetch("/api/organizations/manage", {
-                      method: "POST",
-                      credentials: "include",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({ action: "switch", companyId: cid }),
-                    }).catch(() => {});
-                  }
-                  navigate("/dashboard");
-                }}
-              />
+              <div className="bg-white border border-slate-200/90 rounded-2xl p-8 shadow-xs text-center space-y-5 animate-fade-in">
+                <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
+
+                <div className="space-y-1.5">
+                  <span className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-[10px] font-black uppercase tracking-wider">
+                    Registration Complete
+                  </span>
+                  <h3 className="text-2xl font-black text-slate-900 font-heading">
+                    Welcome to GOVENICS, {fullName}!
+                  </h3>
+                  <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                    Your organisation <span className="font-bold text-slate-800">{companyName}</span> has been provisioned with isolated Upstash Redis storage.
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2.5 max-w-md mx-auto pt-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/compliance-assessment")}
+                    className="flex-1 py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-1.5"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    <span>Generate Compliance Checklist</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate("/dashboard")}
+                    className="py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors"
+                  >
+                    Go to Dashboard
+                  </button>
+                </div>
+              </div>
             )}
 
           </div>

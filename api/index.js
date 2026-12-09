@@ -73,7 +73,6 @@ import complianceSearch from './_handlers/compliance/search.js';
 import riskRegister from './_handlers/risk/register.js';
 import reportsGenerate from './_handlers/reports/generate.js';
 import organizationsWorkspaces from './_handlers/organizations/workspaces.js';
-import organizationsManage from './_handlers/organizations/manage.js';
 import appTokens from './_handlers/tokens/index.js';
 import knowledgeGraphApi from './_handlers/knowledge-graph/index.js';
 import agentsApi from './_handlers/agents/index.js';
@@ -204,7 +203,6 @@ const exactRoutes = {
   '/api/risk/register': riskRegister,
   '/api/reports/generate': reportsGenerate,
   '/api/organizations/workspaces': organizationsWorkspaces,
-  '/api/organizations/manage': organizationsManage,
 
   '/api/grc/assessments': handleAssessmentManager,
   '/api/grc/gaps': handleGapsManager,
