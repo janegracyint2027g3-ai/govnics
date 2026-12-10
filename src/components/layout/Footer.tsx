@@ -46,7 +46,7 @@ export const Footer = () => {
           </p>
           {/* Social links — update href values with real Govenics/ISI profile URLs when available */}
           <div className="flex items-center gap-3">
-            <a href="#" aria-label="Visit Govenics on LinkedIn" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-white/5 text-slate-400 hover:bg-blue-500 hover:text-white transition-colors">
+            <a href="https://www.linkedin.com/in/govenics-sm-manager/" aria-label="Visit Govenics on LinkedIn" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-white/5 text-slate-400 hover:bg-blue-500 hover:text-white transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
             <a href="#" aria-label="Visit Govenics on Twitter / X" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-white/5 text-slate-400 hover:bg-blue-500 hover:text-white transition-colors">
