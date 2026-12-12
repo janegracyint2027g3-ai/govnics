@@ -35,3 +35,6 @@ verify_jwt = false
 
 [functions.govenics-automation-dispatcher]
 verify_jwt = false
+
+[functions.jira-connection-test]
+verify_jwt = false
