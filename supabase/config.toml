@@ -38,3 +38,6 @@ verify_jwt = false
 
 [functions.jira-connection-test]
 verify_jwt = false
+
+[functions.jira-compliance-engine]
+verify_jwt = false
