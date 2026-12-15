@@ -610,11 +610,20 @@ serve(async (req: Request) => {
         metadata: { issuesScanned: issues.length, updatedCount },
       });
 
+      let syncedTasks: any[] = [];
+      if (supabase) {
+        let tq = supabase.from("jira_compliance_tasks").select("obligation_id, jira_issue_key, status, due_date, compliance_name, compliance_category, updated_at");
+        if (companyId) tq = tq.eq("company_id", companyId);
+        const { data: rows } = await tq;
+        if (Array.isArray(rows)) syncedTasks = rows;
+      }
+
       return jsonResponse({
         success: true,
         issuesScanned: issues.length,
         updatedCount,
         syncedAt: new Date().toISOString(),
+        tasks: syncedTasks,
         issues: issues.map((i: any) => ({
           key: i.key,
           summary: i.fields?.summary,
@@ -623,6 +632,226 @@ serve(async (req: Request) => {
           issueType: i.fields?.issuetype?.name,
         })),
       });
+    }
+
+    // ── ACTION 5: Push GOVENICS Worklist Update -> Jira (Transition, Due Date, Comment) ──
+    if (action === "push_worklist_update") {
+      const {
+        companyId = "ORG-DEFAULT",
+        companyName = "GOVENICS Organization",
+        category = "General Compliance",
+        obligationId,
+        complianceName = "Compliance Obligation",
+        statutoryReference = "",
+        compliancePeriod = new Date().toISOString().slice(0, 7),
+        periodicity = "Monthly",
+        status,
+        dueDate,
+        comment = "",
+        evidenceRef = "",
+        assigneeEmail = "",
+        assigneeUserId = "",
+        actor = reporterEmail,
+      } = body;
+
+      let targetKey: string | null = body.jiraIssueKey || null;
+      const uniqueTaskKey = `${companyId}::${obligationId}::${compliancePeriod}`;
+      const labelKey = safeLabel(`GOV_${companyId}_${obligationId}_${compliancePeriod}`);
+
+      if (!targetKey && supabase && obligationId) {
+        const { data: ex } = await supabase
+          .from("jira_compliance_tasks")
+          .select("jira_issue_key")
+          .eq("company_id", companyId)
+          .eq("obligation_id", obligationId)
+          .order("updated_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (ex?.jira_issue_key) targetKey = ex.jira_issue_key;
+      }
+      if (!targetKey && obligationId) {
+        targetKey = await findExistingJiraByLabel(baseUrl, projectKey, authHeader, labelKey);
+      }
+
+      // Auto-create parent + subtask in Jira GV if not yet created
+      if (!targetKey && obligationId) {
+        const reporterAccountId = await resolveReporterAccountId(baseUrl, authHeader);
+        const assigneeAccountId = await resolveOrgAssigneeAccountId(
+          supabase,
+          baseUrl,
+          authHeader,
+          companyId,
+          assigneeEmail,
+          assigneeUserId
+        );
+        const parentLabel = safeLabel(`GOV_${companyId}_CAT_${category}`);
+        let parentKey = await findExistingJiraByLabel(baseUrl, projectKey, authHeader, parentLabel);
+        if (!parentKey) {
+          const pRes = await jiraFetchWithRetry(`${baseUrl}/rest/api/3/issue`, {
+            method: "POST",
+            headers: { Authorization: authHeader, Accept: "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fields: {
+                project: { key: projectKey },
+                issuetype: { name: "Task" },
+                summary: `[${category}] ${companyName} — Compliance Schedule`.slice(0, 240),
+                labels: [parentLabel, safeLabel(`ORG_${companyId}`), safeLabel(`CAT_${category}`)],
+                ...(reporterAccountId ? { reporter: { accountId: reporterAccountId } } : {}),
+                ...(assigneeAccountId ? { assignee: { accountId: assigneeAccountId } } : {}),
+              },
+            }),
+          });
+          if (pRes.ok) {
+            const pJson = await pRes.json();
+            parentKey = pJson.key;
+          }
+        }
+        if (parentKey) {
+          const validDue = dueDate && /^\d{4}-\d{2}-\d{2}$/.test(String(dueDate).slice(0, 10))
+            ? String(dueDate).slice(0, 10)
+            : null;
+          const sRes = await jiraFetchWithRetry(`${baseUrl}/rest/api/3/issue`, {
+            method: "POST",
+            headers: { Authorization: authHeader, Accept: "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fields: {
+                project: { key: projectKey },
+                parent: { key: parentKey },
+                issuetype: { name: "Sub-task" },
+                summary: `[${compliancePeriod}] ${complianceName}`.slice(0, 240),
+                description: makeAdf([
+                  `Compliance Name: ${complianceName}`,
+                  `Statutory Reference: ${statutoryReference}`,
+                  `Periodicity: ${periodicity}`,
+                  evidenceRef ? `Evidence Ref: ${evidenceRef}` : "",
+                ]),
+                labels: [labelKey, safeLabel(`ORG_${companyId}`), safeLabel(`CAT_${category}`)],
+                ...(validDue ? { duedate: validDue } : {}),
+                ...(reporterAccountId ? { reporter: { accountId: reporterAccountId } } : {}),
+                ...(assigneeAccountId ? { assignee: { accountId: assigneeAccountId } } : {}),
+              },
+            }),
+          });
+          if (sRes.ok) {
+            const sJson = await sRes.json();
+            targetKey = sJson.key;
+            if (supabase) {
+              await supabase.from("jira_compliance_tasks").upsert({
+                company_id: companyId,
+                company_name: companyName,
+                obligation_id: obligationId,
+                compliance_period: compliancePeriod,
+                unique_task_key: uniqueTaskKey,
+                jira_issue_key: targetKey,
+                jira_issue_id: sJson.id || null,
+                parent_jira_key: parentKey,
+                issue_type: "Sub-task",
+                compliance_category: category,
+                compliance_name: complianceName,
+                statutory_reference: statutoryReference,
+                periodicity,
+                due_date: validDue,
+                status: status || "To Do",
+                reporter_account: reporterEmail,
+                assignee_user_id: assigneeUserId || null,
+                assignee_jira_account_id: assigneeAccountId,
+              }, { onConflict: "unique_task_key" }).then(() => {}, () => {});
+            }
+          }
+        }
+      }
+
+      if (!targetKey) {
+        return jsonResponse({ success: false, error: "Could not resolve or create Jira issue for worklist item." }, 400);
+      }
+
+      // Transition Jira status
+      let transitionedTo: string | null = null;
+      if (status) {
+        const tRes = await jiraFetchWithRetry(`${baseUrl}/rest/api/3/issue/${targetKey}/transitions`, {
+          headers: { Authorization: authHeader, Accept: "application/json" },
+        });
+        if (tRes.ok) {
+          const tData = await tRes.json();
+          const transitions: any[] = Array.isArray(tData?.transitions) ? tData.transitions : [];
+          const want = status.toLowerCase();
+          const matchAliases =
+            want === "completed"
+              ? ["done", "completed", "closed", "resolved"]
+              : want === "in review"
+              ? ["in review", "review", "under review", "in progress"]
+              : want === "in progress"
+              ? ["in progress", "doing", "active"]
+              : ["to do", "open", "backlog"];
+          const matched = transitions.find((tr) => {
+            const n = String(tr.name || tr.to?.name || "").toLowerCase();
+            return matchAliases.some((a) => n.includes(a));
+          });
+          if (matched?.id) {
+            const postTr = await jiraFetchWithRetry(`${baseUrl}/rest/api/3/issue/${targetKey}/transitions`, {
+              method: "POST",
+              headers: { Authorization: authHeader, Accept: "application/json", "Content-Type": "application/json" },
+              body: JSON.stringify({ transition: { id: matched.id } }),
+            });
+            if (postTr.ok) transitionedTo = matched.to?.name || matched.name;
+          }
+        }
+      }
+
+      // Update due date if valid YYYY-MM-DD
+      const validDue = dueDate && /^\d{4}-\d{2}-\d{2}$/.test(String(dueDate).slice(0, 10))
+        ? String(dueDate).slice(0, 10)
+        : null;
+      if (validDue) {
+        await jiraFetchWithRetry(`${baseUrl}/rest/api/3/issue/${targetKey}`, {
+          method: "PUT",
+          headers: { Authorization: authHeader, Accept: "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: { duedate: validDue } }),
+        });
+      }
+
+      // Post comment / evidence ref
+      if (comment || evidenceRef) {
+        await jiraFetchWithRetry(`${baseUrl}/rest/api/3/issue/${targetKey}/comment`, {
+          method: "POST",
+          headers: { Authorization: authHeader, Accept: "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify({
+            body: makeAdf([
+              `[GOVENICS Sync by ${actor}]`,
+              status ? `Status: ${status}` : "",
+              comment ? `Note: ${comment}` : "",
+              evidenceRef ? `Evidence Ref: ${evidenceRef}` : "",
+            ]),
+          }),
+        });
+      }
+
+      if (supabase) {
+        await supabase
+          .from("jira_compliance_tasks")
+          .update({
+            ...(status ? { status } : {}),
+            ...(validDue ? { due_date: validDue } : {}),
+            ...(evidenceRef ? { evidence_notes: evidenceRef } : {}),
+            last_synced_at: new Date().toISOString(),
+            sync_status: "Synced",
+            updated_at: new Date().toISOString(),
+          })
+          .eq("jira_issue_key", targetKey);
+
+        await logSync(supabase, {
+          company_id: companyId,
+          action: "WORKLIST_PUSH_TO_JIRA",
+          unique_task_key: uniqueTaskKey,
+          jira_issue_key: targetKey,
+          status: "success",
+          http_status: 200,
+          actor,
+          metadata: { status, transitionedTo, validDue },
+        });
+      }
+
+      return jsonResponse({ success: true, jiraIssueKey: targetKey, transitionedTo });
     }
 
     // ── ACTION 4: Admin / Org Monitoring Summary ──
